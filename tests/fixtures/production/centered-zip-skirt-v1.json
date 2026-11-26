@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "name": "Юбка с боковой молнией",
+  "category": "skirt",
+  "parameters": {
+    "length_mm": 610,
+    "zipper_mm": 180,
+    "hem_mm": 28
+  },
+  "measurements": [],
+  "variables": {
+    "zip_depth": "sqrt((p_zipper_mm+12+12)**2-38**2)",
+    "facing_inset": "38*(1-55/zip_depth)"
+  },
+  "pieces": [
+    {
+      "role": "front",
+      "name": "Переднее полотнище",
+      "points": {
+        "v0": [
+          38,
+          0
+        ],
+        "v1": [
+          420,
+          0
+        ],
+        "v2": [
+          458,
+          "zip_depth"
+        ],
+        "v3": [
+          458,
+          "p_length_mm"
+        ],
+        "v4": [
+          0,
+          "p_length_mm"
+        ],
+        "v5": [
+          0,
+          "zip_depth"
+        ]
+      },
+      "segments": [
+        {
+          "name": "waist",
+          "type": "line",
+          "from": "v0",
+          "to": "v1"
+        },
+        {
+          "name": "zip",
+          "type": "line",
+          "from": "v1",
+          "to": "v2"
+        },
+        {
+          "name": "right_lower",
+          "type": "line",
+          "from": "v2",
+          "to": "v3"
+        },
+        {
+          "name": "hem",
+          "type": "line",
+          "from": "v3",
+          "to": "v4"
+        },
+        {
+          "name": "left_lower",
+          "type": "line",
+          "from": "v4",
+          "to": "v5"
+        },
+        {
+          "name": "left_upper",
+          "type": "line",
+          "from": "v5",
+          "to": "v0"
+        }
+      ],
+      "seams": {
+        "left": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "role": "front_facing",
+      "name": "Передняя обтачка талии",
+      "points": {
+        "v0": [
+          38,
+          0
+        ],
+        "v1": [
+          420,
+          0
+        ],
+        "v2": [
+          "458-facing_inset",
+          55
+        ],
+        "v3": [
+          "facing_inset",
+          55
+        ]
+      },
+      "segments": [
+        {
+          "name": "waist",
+          "type": "line",
+          "from": "v0",
+          "to": "v1"
+        },
+        {
+          "name": "zip_edge",
+          "type": "line",
+          "from": "v1",
+          "to": "v2"
+        },
+        {
+          "name": "free_edge",
+          "type": "line",
+          "from": "v2",
+          "to": "v3"
+        },
+        {
+          "name": "left",
+          "type": "line",
+          "from": "v3",
+          "to": "v0"
+        }
+      ]
+    },
+    {
+      "role": "back",
+      "name": "Заднее полотнище",
+      "points": {
+        "v0": [
+          38,
+          0
+        ],
+        "v1": [
+          420,
+          0
+        ],
+        "v2": [
+          458,
+          "zip_depth"
+        ],
+        "v3": [
+          458,
+          "p_length_mm"
+        ],
+        "v4": [
+          0,
+          "p_length_mm"
+        ],
+        "v5": [
+          0,
+          "zip_depth"
+        ]
+      },
+      "segments": [
+        {
+          "name": "waist",
+          "type": "line",
+          "from": "v0",
+          "to": "v1"
+        },
+        {
+          "name": "zip",
+          "type": "line",
+          "from": "v1",
+          "to": "v2"
+        },
+        {
+          "name": "right_lower",
+          "type": "line",
+          "from": "v2",
+          "to": "v3"
+        },
+        {
+          "name": "hem",
+          "type": "line",
+          "from": "v3",
+          "to": "v4"
+        },
+        {
+          "name": "left_lower",
+          "type": "line",
+          "from": "v4",
+          "to": "v5"
+        },
+        {
+          "name": "left_upper",
+          "type": "line",
+          "from": "v5",
+          "to": "v0"
+        }
+      ],
+      "mirror": "y",
+      "seams": {
+        "left": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "role": "back_facing",
+      "name": "Задняя обтачка талии",
+      "points": {
+        "v0": [
+          38,
+          0
+        ],
+        "v1": [
+          420,
+          0
+        ],
+        "v2": [
+          "458-facing_inset",
+          55
+        ],
+        "v3": [
+          "facing_inset",
+          55
+        ]
+      },
+      "segments": [
+        {
+          "name": "waist",
+          "type": "line",
+          "from": "v0",
+          "to": "v1"
+        },
+        {
+          "name": "zip_edge",
+          "type": "line",
+          "from": "v1",
+          "to": "v2"
+        },
+        {
+          "name": "free_edge",
+          "type": "line",
+          "from": "v2",
+          "to": "v3"
+        },
+        {
+          "name": "left",
+          "type": "line",
+          "from": "v3",
+          "to": "v0"
+        }
+      ],
+      "mirror": "y"
+    }
+  ],
+  "relations": [
+    {
+      "a": {
+        "piece": "front",
+        "seam": "waist"
+      },
+      "b": {
+        "piece": "front_facing",
+        "seam": "waist"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "back",
+        "seam": "waist"
+      },
+      "b": {
+        "piece": "back_facing",
+        "seam": "waist"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front",
+        "seam": "left"
+      },
+      "b": {
+        "piece": "back",
+        "seam": "left"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front",
+        "seam": "right_lower"
+      },
+      "b": {
+        "piece": "back",
+        "seam": "right_lower"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front_facing",
+        "seam": "left"
+      },
+      "b": {
+        "piece": "back_facing",
+        "seam": "left"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    }
+  ],
+  "production": {
+    "version": 1,
+    "pieces": {
+      "front": {
+        "cut": {
+          "mode": "single",
+          "quantity": 1
+        },
+        "allowances": {
+          "zip": 15,
+          "right_lower": 15
+        },
+        "hem": {
+          "seam": "hem",
+          "depth_mm": "p_hem_mm",
+          "turn_under_mm": 9
+        },
+        "marks": [
+          {
+            "id": "side_match",
+            "seam": "left",
+            "position": 0.34,
+            "kind": "single"
+          },
+          {
+            "id": "lower_match",
+            "seam": "right_lower",
+            "position": 0.53,
+            "kind": "double"
+          }
+        ]
+      },
+      "front_facing": {
+        "cut": {
+          "mode": "single",
+          "quantity": 1
+        },
+        "allowances": {
+          "zip_edge": 15,
+          "free_edge": 6
+        },
+        "bevel": [
+          0
+        ]
+      },
+      "back": {
+        "cut": {
+          "mode": "single",
+          "quantity": 1
+        },
+        "allowances": {
+          "zip": 15,
+          "right_lower": 15
+        },
+        "hem": {
+          "seam": "hem",
+          "depth_mm": "p_hem_mm",
+          "turn_under_mm": 9
+        },
+        "marks": [
+          {
+            "id": "side_match",
+            "seam": "left",
+            "position": 0.34,
+            "kind": "single"
+          },
+          {
+            "id": "lower_match",
+            "seam": "right_lower",
+            "position": 0.53,
+            "kind": "double"
+          }
+        ]
+      },
+      "back_facing": {
+        "cut": {
+          "mode": "single",
+          "quantity": 1
+        },
+        "allowances": {
+          "zip_edge": 15,
+          "free_edge": 6
+        },
+        "bevel": [
+          0
+        ]
+      }
+    },
+    "closures": [
+      {
+        "id": "side_zip",
+        "type": "centered_zipper",
+        "a": {
+          "role": "front",
+          "seam": "zip",
+          "upper": "start"
+        },
+        "b": {
+          "role": "back",
+          "seam": "zip",
+          "upper": "start"
+        },
+        "zipper_mm": "p_zipper_mm",
+        "top_gap_mm": 12,
+        "bottom_gap_mm": 12,
+        "facings": {
+          "a": {
+            "role": "front_facing",
+            "seam": "zip_edge",
+            "upper": "start"
+          },
+          "b": {
+            "role": "back_facing",
+            "seam": "zip_edge",
+            "upper": "start"
+          }
+        }
+      }
+    ],
+    "instructions": [
+      "Сопоставьте надсечки. Обметайте боковые срезы полотнищ и нижние края обтачек. Укрепите обтачки клеевой по тем же лекалам.",
+      "Стачайте левый бок полотнищ целиком и правый от конца открытия молнии до низа. Разутюжьте припуски.",
+      "Стачайте левый бок обтачек. Притачайте обтачки к талии, надсеките припуск у углов и отверните внутрь. Отогните правые концы для монтажа молнии.",
+      "Временно сметайте открытие. Совместите зубья с линией открытия, стопоры с метками. Приметайте тесьму к припускам, отстрочите симметрично и удалите намётку.",
+      "Подверните правые концы обтачек по линии стачивания и закрепите на тесьме молнии вручную. Не захватывайте зубья.",
+      "Заутюжьте первый подворот, затем подогните низ по линии подгиба. Глубины указаны на полотнищах. Приметайте и прострочите."
+    ]
+  }
+}

@@ -4,7 +4,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $fixture = Join-Path $projectRoot ('research\taskbar identity ' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $fixture -Force | Out-Null
 Add-Type -Path (Join-Path $PSScriptRoot 'RuntimeBranding.cs')
-$entry = Join-Path $projectRoot 'app\taskbar-identity-smoke.cjs'
+$entry = Join-Path $projectRoot 'tests\electron\taskbar-identity-smoke.cjs'
 $electron = [CloRuntimeBranding]::Prepare((Join-Path $projectRoot 'vendor\siwc\node_modules\electron\dist\electron.exe'),(Join-Path $projectRoot 'app\assets\clo-ai.ico'),$entry)
 Add-Type -TypeDefinition @'
 using System;

@@ -5,7 +5,7 @@ from functools import lru_cache
 
 @lru_cache(maxsize=1)
 def _model():
-    from qa_scenarios import fixture
+    from tools.qa_scenarios import fixture
     from engineering.pipeline import build
     profile,parameters=fixture('tshirt_setin_engineering_v1')
     return build('tshirt_setin_engineering_v1',profile,parameters)['garment']

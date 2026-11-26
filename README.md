@@ -49,11 +49,11 @@ npm run setup
 
 ## Архитектура и разработка
 
-`app/` — Electron, UI, диалог, строгие инструменты и хранилища; корневые Python-модули и `engineering/` — геометрия, методики и проверки; `clo_bridge.py` и `clo_operations.py` — адаптер CLO; `launcher/` — Windows GUI-лаунчер; `third_party/` — лицензии и зафиксированные методические материалы. Подробности: [архитектура](docs/ARCHITECTURE.md).
+`app/` — Electron, UI, диалог, строгие инструменты и хранилища; `engine/` и `engine/engineering/` — геометрия, методики и проверки; `engine/clo_bridge.py` и `engine/clo_operations.py` — адаптер CLO; `launcher/` — Windows GUI-лаунчер; `third_party/` — лицензии и зафиксированные методические материалы. Подробности: [архитектура](docs/ARCHITECTURE.md).
 
 ```powershell
 npm test
-.venv\Scripts\python.exe -m unittest discover -s . -p "test_*.py"
+.venv\Scripts\python.exe -m unittest discover -s tests -t .
 npm run audit:public
 ```
 

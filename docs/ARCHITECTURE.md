@@ -9,10 +9,10 @@
 - `app/main.cjs`, `construction-agent.cjs`, `dialogue-manager.cjs`: выполнение диалога, права операции, исследование и восстановление.
 - `project-context.cjs`, `conversation-store.cjs`, `body-profiles.cjs`, `garment-store.cjs`: проектные данные и привязки.
 - `pattern-work-order.cjs`, `garment-patternmaking-tools.cjs`: требования и их пересмотр по текущей просьбе с сохранением предыдущего задания.
-- `parametric_design.py`, `contour_engine.py`, `garment_engine.py`, `engineering/`: построение и независимая проверка.
+- `engine/parametric_design.py`, `engine/contour_engine.py`, `engine/garment_engine.py`, `engine/engineering/` — построение и независимая проверка.
 - `assembly_groups`: явное полное разбиение ролей независимых сборок; швы проверяются внутри каждой группы, фиктивные межгрупповые соединения запрещены.
 - `clo_bridge.py`: запуск в Python-консоли CLO; Qt либо совместимый Windows UI-таймер. `clo_operations.py` выполняет ограниченные операции с проверкой проекта и резервной копией.
 - `app/python-runtime.cjs`: выбор внешнего Python из переменной окружения, локальной `.venv` или PATH; Python внутри CLO используется отдельно.
 - `scripts/setup.cjs`: воспроизводимая загрузка публичного SDK. OAuth и хранилище SDK не переписываются; адаптация Responses отделена в `app/siwc-responses.mjs`.
 
-Python-файлы в корне оставлены на месте ради совместимости импортов и копирования моста. Проверки геометрии, требований, нативного результата и посадки — разные уровни; успешный первый уровень не подменяет остальные.
+Исходники моста находятся в `engine/`. Electron синхронизирует модули в каталог обмена CLO с прежними именами. Тесты Python находятся в `tests/`, Node — в `tests/node/`, проверки интерфейса — в `tests/electron/`, синтетические примеры — в `tests/fixtures/`. Подтверждение геометрии, нативного применения и посадки требует отдельных проверок.

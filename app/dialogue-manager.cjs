@@ -64,9 +64,15 @@ class DialogueManager{
   run.events.push(e);if(run.events.length>256)run.events.shift();
   if(['construction','validation','assembly','revision'].includes(action))this.transition(action,'tool');return e;
  }
- engineEvent(e){const run=live.get(this.store);if(!run||!e||typeof e.description!=='string'||e.operation_id!==run.operation_id||(e.project_id&&e.project_id!==run.project_id)||run.events.some(x=>x.source_id===e.id))return;const added=this.event(e.action,e.object,e.status,e.description,e.result);if(added)added.source_id=e.id;return added;}
+ engineEvent(e){const run=live.get(this.store);if(!run||!e||typeof e.description!=='string'||e.operation_id!==run.operation_id||(e.project_id&&e.project_id!==run.project_id)||run.events.some(x=>x.source_id===e.id))return;const added=this.event(e.action,e.object,e.status,e.description,e.result);if(added){added.source_id=e.id;this.progress(e.description);}return added;}
+ progress(text){
+  const run=live.get(this.store);if(!run||run.session_id!==this.runtime.state.session_id||typeof text!=='string'||!text.trim())return;
+  const rows=this.store.data.messages.filter(m=>m.kind==='progress'&&m.operation_id===run.operation_id);
+  text=text.trim().slice(0,2400);if(rows.at(-1)?.text===text||rows.length>=256)return;
+  return this.store.outcome('progress:'+run.operation_id+':'+rows.length,text,'progress',{operation_id:run.operation_id});
+ }
  preview(raw){const run=live.get(this.store);if(run&&this.runtime.state.session_id===run.session_id)run.preview=visiblePrefix(raw);}
- snapshot(){let expired=false;for(const q of this.state.questions)if(q.status==='active'&&(!this.runtime.isCurrent(q.ticket)||q.ticket.content_digest!==this.runtime.state.content_digest||(q.profile_hash&&q.profile_hash!==this.profileHash()))){q.status='cancelled';for(const a of q.actions)a.status='cancelled';expired=true;}if(expired)this.save();const run=live.get(this.store);return {stage:this.state.stage,label:LABELS[this.state.stage],brief:this.state.brief,...(run&&run.session_id===this.runtime.state.session_id?clone(run):{}),questions:this.state.questions.filter(q=>q.status==='active').map(q=>this.publicQuestion(q))};}
+ snapshot(){let expired=false;for(const q of this.state.questions)if(q.status==='active'&&(!this.runtime.isCurrent(q.ticket)||q.ticket.content_digest!==this.runtime.state.content_digest||(q.profile_hash&&q.profile_hash!==this.profileHash()))){q.status='cancelled';for(const a of q.actions)if(a.status==='active')a.status='cancelled';expired=true;}if(expired)this.save();const run=live.get(this.store);return {stage:this.state.stage,label:LABELS[this.state.stage],brief:this.state.brief,...(run&&run.session_id===this.runtime.state.session_id?{...clone(run),progress_messages:this.store.list().filter(m=>m.kind==='progress'&&m.operation_id===run.operation_id)}:{}),questions:this.state.questions.filter(q=>q.status==='active').map(q=>this.publicQuestion(q))};}
  publicQuestion(q){return {id:q.id,operation_id:q.operation_id,project_id:q.ticket.project_id,session_id:q.ticket.session_id,status:q.status,actions:q.actions.map(({ticket,...a})=>({...a,active:q.status==='active'&&a.status==='active'}))};}
  ask(turn,actions){
   if(!actions.length)return;

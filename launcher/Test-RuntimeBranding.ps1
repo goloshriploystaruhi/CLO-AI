@@ -6,7 +6,7 @@ New-Item -ItemType Directory -Path $fixture -Force | Out-Null
 Add-Type -Path (Join-Path $PSScriptRoot 'RuntimeBranding.cs')
 $original = Join-Path $projectRoot 'vendor\siwc\node_modules\electron\dist\electron.exe'
 $icon = Join-Path $projectRoot 'app\assets\clo-ai.ico'
-$entry = Join-Path $projectRoot 'app\runtime-branding-smoke.cjs'
+$entry = Join-Path $projectRoot 'tests\electron\runtime-branding-smoke.cjs'
 $before = (Get-FileHash -LiteralPath $original -Algorithm SHA256).Hash
 $defaultApp=Join-Path (Split-Path -Parent $original) 'resources\default_app.asar'
 $defaultAppHash=(Get-FileHash -LiteralPath $defaultApp -Algorithm SHA256).Hash
@@ -37,7 +37,7 @@ function Section-Hashes([string]$file) {
 }
 $originalSections=Section-Hashes $original; $brandedSections=Section-Hashes $branded
 foreach ($section in $originalSections.Keys) { if ($brandedSections[$section] -ne $originalSections[$section]) { throw ('Код runtime изменён: '+$section) } }
-$entry = Join-Path $projectRoot 'app\runtime-branding-smoke.cjs'
+$entry = Join-Path $projectRoot 'tests\electron\runtime-branding-smoke.cjs'
 foreach ($mode in @('original','branded')) {
  $runtime = if ($mode -eq 'original') { $original } else { $branded }
  $process = Start-Process -FilePath $runtime -ArgumentList ('"' + $entry + '" "' + $fixture + '" ' + $mode) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru

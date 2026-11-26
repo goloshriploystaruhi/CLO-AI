@@ -1,7 +1,7 @@
 // A bounded cache for the fixed bridge file set: filtered watches invalidate
 // it, and periodic byte verification also catches preserved timestamps.
 const fs=require('node:fs'),path=require('node:path'),{createHash,randomUUID}=require('node:crypto');
-const {writeJSON}=require('./atomic-json.cjs');
+const {writeJSON,retryFileOperation}=require('./atomic-json.cjs');
 const signature=stat=>[stat.size,stat.mtimeMs,stat.ctimeMs,stat.ino].join(':');
 function inside(root,name){
  if(typeof name!=='string'||!name||name.includes('\0')||name.includes('\\')||path.isAbsolute(name)||name.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Некорректный путь файла моста');
@@ -41,7 +41,7 @@ function create({root,temp,files,io=fs,now=()=>Date.now(),verifyInterval=30000,w
  }
  function replace(file,data){
   io.mkdirSync(path.dirname(file),{recursive:true});const temporary=file+'.clo-ai-'+process.pid+'-'+randomUUID()+'.tmp';
-  try{io.writeFileSync(temporary,data,{flag:'wx'});io.renameSync(temporary,file);}finally{try{io.unlinkSync(temporary);}catch{}}
+  try{io.writeFileSync(temporary,data,{flag:'wx'});retryFileOperation(()=>io.renameSync(temporary,file));}finally{try{io.unlinkSync(temporary);}catch{}}
  }
  function sync(){
   const time=now(),force=!revision||time<lastVerified||time-lastVerified>=verifyInterval,stats={sourceReads:0,verifiedTargets:0,updatedFiles:[],manifestWritten:false};

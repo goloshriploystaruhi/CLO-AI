@@ -12,6 +12,8 @@ const FABRIC_SOURCES=Object.freeze(['measured','manufacturer','estimated','unkno
 const LIMITS=Object.freeze({observations:64,edges:64,parameters:64,measurements:64,pieces:64,output_characters:40000,query:300,observation_text:600,edge_id:120,stretch_percent:300,recovery_percent:100,required_increase_mm:10000,edge_mm:1000});
 const REGION_LABELS={overall:'изделие целиком',waist:'талия',hips:'бёдра',seat:'область сидения',crotch:'средний и шаговый участки',thigh:'бедро ноги',knee:'колено',hem:'низ',chest:'грудь',bust:'область груди',back:'спинка',shoulder:'плечо',armhole:'пройма',sleeve:'рукав',neck:'горловина',collar:'воротник',elbow:'локоть',wrist:'запястье',abdomen:'живот',side_seam:'боковой шов',inseam:'шаговый шов',grainline:'долевая'};
 const KIND_LABELS={wrinkle:'складки',pull:'натяжение',excess:'излишек объёма',twist:'перекручивание',mobility:'ограничение движения'};
+const fittingMeasurementFields=['value','uncertainty','unit','method','reference'];
+const fittingMeasurementUnits=['mm','percent','deg','kPa'];
 function strict(value,allowed,required=[],label='Оценка посадки'){
  if(!value||typeof value!=='object'||Array.isArray(value)||![Object.prototype,null].includes(Object.getPrototypeOf(value)))throw Error(label+': ожидается обычный объект');
  for(const key of Reflect.ownKeys(value)){if(typeof key!=='string'||!allowed.includes(key)||!Object.hasOwn(Object.getOwnPropertyDescriptor(value,key),'value'))throw Error(label+': неизвестное поле или вычисляемое свойство');}
@@ -23,7 +25,13 @@ function enumeration(value,allowed,label){if(!allowed.includes(value))throw Erro
 function validateOwnArgs(args={}){
  strict(args,['query','observations','fabric']);if(args.query!==undefined)text(args.query,LIMITS.query,'Изделие');
  if(args.observations!==undefined){if(!Array.isArray(args.observations)||args.observations.length>LIMITS.observations)throw Error('Допустимо до 64 наблюдений');
-  for(const observation of args.observations){strict(observation,['kind','region','side','source','text'],['kind','region'],'Наблюдение');enumeration(observation.kind,KINDS,'Признак');enumeration(observation.region,REGIONS,'Участок');if(observation.side!==undefined)enumeration(observation.side,SIDES,'Сторона');if(observation.source!==undefined)enumeration(observation.source,OBS_SOURCES,'Источник наблюдения');if(observation.text!==undefined)text(observation.text,LIMITS.observation_text,'Описание наблюдения');}}
+  for(const observation of args.observations){strict(observation,['kind','region','side','source','text','measurement'],['kind','region'],'Наблюдение');enumeration(observation.kind,KINDS,'Признак');enumeration(observation.region,REGIONS,'Участок');if(observation.side!==undefined)enumeration(observation.side,SIDES,'Сторона');if(observation.source!==undefined)enumeration(observation.source,OBS_SOURCES,'Источник наблюдения');if(observation.text!==undefined)text(observation.text,LIMITS.observation_text,'Описание наблюдения');
+   if(observation.measurement!==undefined){
+    const m=observation.measurement;strict(m,fittingMeasurementFields,fittingMeasurementFields,'Замер примерки');
+    number(m.value,-100000,100000,'Значение замера');number(m.uncertainty,0,100000,'Погрешность замера');
+    enumeration(m.unit,fittingMeasurementUnits,'Единица замера');text(m.method,300,'Метод замера');text(m.reference,500,'Источник замера');
+   }
+  }}
  if(args.fabric!==undefined){const f=args.fabric;strict(f,['type','stretch_percent','recovery_percent','source','bias_cut'],[],'Материал');if(f.type!==undefined)enumeration(f.type,FABRIC_TYPES,'Тип материала');if(f.source!==undefined)enumeration(f.source,FABRIC_SOURCES,'Источник свойств материала');if(f.stretch_percent!==undefined)number(f.stretch_percent,0,LIMITS.stretch_percent,'Растяжимость');if(f.recovery_percent!==undefined)number(f.recovery_percent,0,LIMITS.recovery_percent,'Восстановление');if(f.bias_cut!==undefined&&typeof f.bias_cut!=='boolean')throw Error('Косой крой должен быть указан явно: да или нет');}
  return true;
 }
@@ -68,7 +76,8 @@ function easeFacts(g,parameters){return parameters.filter(p=>['full_circumferenc
  const expected=p.basis==='half_leg_circumference'?2*p.current_value:body===null?null:body+p.current_value;
  let saved=null;if(knownRecipe(g)){if(p.id==='waist_ease_mm'&&finite(g.recipe_details.waist_closed_mm))saved=g.recipe_details.waist_closed_mm;if(p.id==='hip_ease_mm'&&finite(g.recipe_details.hip_circumference_mm))saved=g.recipe_details.hip_circumference_mm;}
  return {parameter:p.id,basis:p.basis,scope:p.scope,body_measurement_id:p.measurement||null,body_mm:body,body_status:p.measurement?g.measurement_snapshot?.[p.measurement]?.status||'unknown':null,current_value_mm:p.current_value,target_finished_mm:expected,saved_finished_mm:saved,saved_finished_source:saved===null?'not_available':'saved_recipe_calculation',physical_measurement_verified:false,automatic_recommendation:false};});}
-function fabricFacts(input={}){return {type:input.type||'unknown',stretch_percent:input.stretch_percent??null,recovery_percent:input.recovery_percent??null,source:input.source||'unknown',bias_cut:input.bias_cut??null,independently_verified:false,negative_ease_recommended:false,
+function fabricFacts(input={},properties){return {type:input.type||'unknown',stretch_percent:input.stretch_percent??null,recovery_percent:input.recovery_percent??null,source:input.source||'unknown',bias_cut:input.bias_cut??null,
+ ...(properties?{construction_material_properties:properties}:{}),independently_verified:false,negative_ease_recommended:false,
  note:'Тип ткани и заявленный процент растяжения не определяют допустимую отрицательную прибавку. Нужны проба ткани, направление нагрузки, восстановление и конструктивная методика.'};}
 function causes(observation){
  if(observation.kind==='twist')return ['Направление нити при фактическом раскрое может отличаться от разметки лекала.','Возможны перекос стачивания, неравномерная посадка или растяжение срезов.','Возможны асимметрия фигуры, баланс деталей или изменение ткани после обработки.'];
@@ -82,9 +91,11 @@ function hypotheses(observations,parameters){return observations.map((observatio
  const candidates=parameters.filter(p=>(observation.region==='overall'||p.regions.includes(observation.region))&&!(observation.side==='back'&&p.scope==='front')&&!(observation.side==='front'&&p.scope==='back')).slice(0,8);
  const checks=['Уточнить направление, расположение и условия появления признака: стоя, сидя или в движении.','Сравнить перед, спинку и обе стороны; отметить участки, которые уже подходят и должны сохраниться.','Проверить разметку долевой, фактический раскрой и сборку, затем сделать локальную пробу на макете.'];
  if(observation.source==='image')checks.unshift('Фото даёт визуальный признак; без масштаба и вида с нескольких сторон оно не определяет величину правки в миллиметрах.');
+ if(observation.measurement)checks.unshift('Повторить замер дефекта в той же точке и позе тем же методом. Проверить, превышает ли изменение погрешность.');
  if(!candidates.length)checks.push('Для этого участка не найден параметр с подтверждённой областью действия; сначала проверить зависимости существующей схемы.');
  const local=candidates.some(p=>['front','back'].includes(p.scope)&&(!observation.side||observation.side==='unspecified'||p.scope===observation.side));
  return {observation_index:index,region:observation.region,region_label:REGION_LABELS[observation.region],side:observation.side||'unspecified',reported_kind:observation.kind,reported_kind_label:KIND_LABELS[observation.kind],reported_text:observation.text||null,source:observation.source||'unknown',orientation:orientation(observation.text),evidence_status:'reported_not_independently_verified',possible_causes:causes(observation),required_checks:checks,
+ ...(observation.measurement?{reported_measurement:{...observation.measurement}}:{}),
  candidate_parameters:candidates.map(p=>({id:p.id,current_value:p.current_value,unit:p.unit,basis:p.basis,scope:p.scope,affected_piece_roles:p.affected_piece_roles,coupled_scope:p.coupled_scope,preserve_caution:p.caution})),locality_status:local?'local_controls_exist_effect_requires_check':'not_directly_supported',diagnosis_confirmed:false,suggested_delta_mm:null,automatic_changes:[]};});}
 function excerpt(value,max=160){
  if(typeof value!=='string'||value.length<=max)return value;
@@ -118,7 +129,7 @@ function boundedAssessment(report){
  construction.parameter_scope_rules=['Полная прибавка относится ко всему обхвату, а не к одной детали.','coupled_scope=true означает совместное изменение нескольких участков; подходящие участки нужно отдельно сохранять и проверять.','Неизвестный смысл параметра не даёт основания назначать величину правки; после выбора нужна обычная строгая проверка.'];
  const groups=new Map();
  for(const h of original){
-  const key=JSON.stringify([h.reported_kind,h.region,h.side,h.source,h.orientation]);
+  const key=JSON.stringify([h.reported_kind,h.region,h.side,h.source,h.orientation,h.reported_measurement]);
   let group=groups.get(key);
   if(!group){
    group={...h,observation_indices:[h.observation_index],observation_count:1,
@@ -166,7 +177,8 @@ function boundedAssessment(report){
 }
 function assess(garment,args={}){
  validateOwnArgs(args);if(!garment||typeof garment!=='object'||Array.isArray(garment))throw Error('Для оценки нужно выбрать существующее изделие');
- const observations=args.observations||[],parameters=parameterFacts(garment),fabric=fabricFacts(args.fabric),snapshot=garment.measurement_snapshot||{};
+ const observations=args.observations||[],parameters=parameterFacts(garment),properties=garment.material?.properties;
+ const fabric=fabricFacts(args.fabric,properties),snapshot=garment.measurement_snapshot||{};
  const context=garment.profile_context||{},reportedSex=context.sex??context.metadata?.sex,sex=['female','male'].includes(reportedSex)?reportedSex:'unspecified';
  const profile={id:garment.profile_id||context.id||null,sex,sex_inferred:false,source:'construction_measurement_snapshot',measurements:Object.entries(snapshot).slice(0,LIMITS.measurements).map(([id,entry])=>({id,value:finite(entry?.value)?entry.value:null,unit:typeof entry?.unit==='string'?entry.unit:null,value_mm:measurement(entry),source:typeof entry?.source==='string'?entry.source:'unknown',status:typeof entry?.status==='string'?entry.status:'unknown'}))};
  const qa=garment.qa_report||{},pairs=Array.isArray(garment.sewing_graph)?garment.sewing_graph:[],pieces=Array.isArray(garment.pieces)?garment.pieces:[];
@@ -175,7 +187,10 @@ function assess(garment,args={}){
  if(!profile.measurements.length)gaps.push('В конструкции нет снимка мерок; размеры тела не подставлены.');
  if(profile.measurements.some(m=>m.value_mm===null||m.status!=='verified'))gaps.push('Часть сохранённых мерок отсутствует или не подтверждена; исходные значения и статусы сохранены.');
  if(sex==='unspecified')gaps.push('Пол в контексте конструкции не указан; он не определяется по имени или силуэту.');
- if(fabric.source==='unknown'||fabric.source==='estimated'||fabric.stretch_percent===null||fabric.recovery_percent===null)gaps.push('Свойства ткани недостаточно подтверждены: нужна проба растяжения и восстановления в рабочих направлениях.');
+ const reportedFabric=['measured','manufacturer'].includes(fabric.source)&&fabric.stretch_percent!==null&&fabric.recovery_percent!==null;
+ const savedFabric=['measured','supplier'].includes(properties?.source?.kind)&&['warp','weft','bias'].some(axis=>
+  finite(properties[axis]?.stretch_percent)&&finite(properties[axis]?.recovery_percent));
+ if(!reportedFabric&&!savedFabric)gaps.push('Нужна проба растяжения и восстановления ткани в рабочих направлениях.');
  if(fabric.bias_cut===true)gaps.push('Указан косой крой: отдельно проверить деформацию, отвисание и стабилизацию срезов; готовой поправки из этого признака нет.');
  if(qa.valid!==true||!versionMatches)gaps.push('Нет положительной сохранённой проверки для этой версии; перед изменением повторить обычную проверку конструкции.');
  return boundedAssessment({schema_version:1,status:'provisional',read_only:true,assessment_kind:'fit_hypotheses',source:{...SOURCE,url:SOURCE.repository+'/blob/'+SOURCE.commit+'/'+SOURCE.path},
@@ -193,7 +208,8 @@ function assess(garment,args={}){
 function describe(){return {name:'Предварительная оценка посадки',read_only:true,limits:{...LIMITS},
  schema:{
   assessment:{allowed:['query','observations','fabric'],required:[],
-   observations:{max_items:64,item:{required:['kind','region'],allowed:['kind','region','side','source','text'],kind:[...KINDS],region:[...REGIONS],side:[...SIDES],source:[...OBS_SOURCES],text_max:600}},
+   observations:{max_items:64,item:{required:['kind','region'],allowed:['kind','region','side','source','text','measurement'],kind:[...KINDS],region:[...REGIONS],side:[...SIDES],source:[...OBS_SOURCES],text_max:600,
+    measurement:{required:[...fittingMeasurementFields],unit:[...fittingMeasurementUnits],scope_required:true}}},
    fabric:{allowed:['type','stretch_percent','recovery_percent','source','bias_cut'],type:[...FABRIC_TYPES],source:[...FABRIC_SOURCES],stretch_percent:[0,300],recovery_percent:[0,100],bias_cut:'boolean'}},
   alteration:{required:['required_increase_mm','edges'],edges:{min_items:1,max_items:64,item:{required:['id','retain_mm'],allowed:['id','available_mm','retain_mm'],available_mm:[0,1000],retain_mm:[0,1000]}}}
  },

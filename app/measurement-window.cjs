@@ -1,6 +1,6 @@
 const path=require('node:path');
 const SIZE=Object.freeze({width:300,height:600});
-const GAP=20;
+const GAP=10;
 function position(parent,area){
  return {x:Math.max(area.x,Math.min(parent.x-SIZE.width-GAP,area.x+area.width-SIZE.width)),y:Math.max(area.y,Math.min(parent.y,area.y+area.height-SIZE.height))};
 }

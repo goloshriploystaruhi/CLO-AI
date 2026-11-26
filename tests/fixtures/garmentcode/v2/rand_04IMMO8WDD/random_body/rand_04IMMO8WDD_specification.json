@@ -1,0 +1,1236 @@
+{
+  "pattern": {
+    "panels": {
+      "ins_skirt_back_3": {
+        "translation": [
+          48.310050000000004,
+          54.69379999999998,
+          -25.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            24.0,
+            22
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_front_1": {
+        "translation": [
+          -47.251050000000006,
+          55.69379999999998,
+          30.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            24.0,
+            22
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_front_2": {
+        "translation": [
+          0.7489499999999936,
+          55.69379999999998,
+          30.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            24.0,
+            22
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_back_0": {
+        "translation": [
+          -95.68995,
+          54.69379999999998,
+          -25.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            24.0,
+            22
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_back_2": {
+        "translation": [
+          0.31005000000000393,
+          54.69379999999998,
+          -25.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            24.0,
+            22
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_front_0": {
+        "translation": [
+          -95.25105,
+          55.69379999999998,
+          30.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            24.0,
+            22
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_front_3": {
+        "translation": [
+          48.748949999999994,
+          55.69379999999998,
+          30.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            24.0,
+            22
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "ins_skirt_back_1": {
+        "translation": [
+          -47.689949999999996,
+          54.69379999999998,
+          -25.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            24.0,
+            22
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_back": {
+        "translation": [
+          -22.401353103011274,
+          54.69379999999998,
+          -20.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            -0.40135310301127447,
+            0.0
+          ],
+          [
+            -5,
+            29.89416646715139
+          ],
+          [
+            -3.5833743389459407,
+            54.826206467151394
+          ],
+          [
+            5.263650924208555,
+            54.826206467151394
+          ],
+          [
+            6.731407008945041,
+            35.649004915134924
+          ],
+          [
+            8.199163093681527,
+            54.826206467151394
+          ],
+          [
+            12.669313033624608,
+            54.826206467151394
+          ],
+          [
+            14.137069118361094,
+            33.50635025332764
+          ],
+          [
+            15.60482520309758,
+            54.826206467151394
+          ],
+          [
+            29.015275159191543,
+            54.826206467151394
+          ],
+          [
+            30.483031243928025,
+            33.50635025332764
+          ],
+          [
+            31.95078732866451,
+            54.826206467151394
+          ],
+          [
+            36.42093720754829,
+            54.826206467151394
+          ],
+          [
+            37.88869329228478,
+            35.649004915134924
+          ],
+          [
+            39.356449377021264,
+            54.826206467151394
+          ],
+          [
+            48.203474338945945,
+            54.826206467151394
+          ],
+          [
+            49.6201,
+            29.89416646715139
+          ],
+          [
+            45.021453103011275,
+            0.0
+          ],
+          [
+            44.521452885438016,
+            0.0
+          ],
+          [
+            39.34360210968519,
+            32.143270856339996
+          ],
+          [
+            34.16575133393238,
+            0.0
+          ],
+          [
+            33.165751193338075,
+            0.0
+          ],
+          [
+            27.98790041758525,
+            32.143270856339996
+          ],
+          [
+            22.810049641832435,
+            0.0
+          ],
+          [
+            21.81004956225551,
+            0.0
+          ],
+          [
+            16.63219878650269,
+            32.143270856339996
+          ],
+          [
+            11.454348010749873,
+            0.0
+          ],
+          [
+            10.454348031241178,
+            0.0
+          ],
+          [
+            5.276497255488355,
+            32.143270856339996
+          ],
+          [
+            0.09864647973554241,
+            0.0
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.7525666095055269,
+                  0.038062900593807375
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.4992607779397305,
+                  0.028367581662130718
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              4
+            ]
+          },
+          {
+            "endpoints": [
+              4,
+              5
+            ]
+          },
+          {
+            "endpoints": [
+              5,
+              6
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              6,
+              7
+            ]
+          },
+          {
+            "endpoints": [
+              7,
+              8
+            ]
+          },
+          {
+            "endpoints": [
+              8,
+              9
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              9,
+              10
+            ]
+          },
+          {
+            "endpoints": [
+              10,
+              11
+            ]
+          },
+          {
+            "endpoints": [
+              11,
+              12
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              12,
+              13
+            ]
+          },
+          {
+            "endpoints": [
+              13,
+              14
+            ]
+          },
+          {
+            "endpoints": [
+              14,
+              15
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              15,
+              16
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.5007392213763758,
+                  0.028367581678590482
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              16,
+              17
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.2474333659579033,
+                  0.03806289779528551
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              17,
+              18
+            ]
+          },
+          {
+            "endpoints": [
+              18,
+              19
+            ]
+          },
+          {
+            "endpoints": [
+              19,
+              20
+            ]
+          },
+          {
+            "endpoints": [
+              20,
+              21
+            ]
+          },
+          {
+            "endpoints": [
+              21,
+              22
+            ]
+          },
+          {
+            "endpoints": [
+              22,
+              23
+            ]
+          },
+          {
+            "endpoints": [
+              23,
+              24
+            ]
+          },
+          {
+            "endpoints": [
+              24,
+              25
+            ]
+          },
+          {
+            "endpoints": [
+              25,
+              26
+            ]
+          },
+          {
+            "endpoints": [
+              26,
+              27
+            ]
+          },
+          {
+            "endpoints": [
+              27,
+              28
+            ]
+          },
+          {
+            "endpoints": [
+              28,
+              29
+            ]
+          },
+          {
+            "endpoints": [
+              29,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_front": {
+        "translation": [
+          -17.401353103011274,
+          55.69379999999998,
+          25.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertices": [
+          [
+            -0.40135310301127447,
+            0.0
+          ],
+          [
+            0.09864707569835218,
+            0.0
+          ],
+          [
+            4.136222851451169,
+            32.306314891287954
+          ],
+          [
+            8.173798627203988,
+            0.0
+          ],
+          [
+            9.173798768218202,
+            0.0
+          ],
+          [
+            13.21137454397102,
+            32.306314891287954
+          ],
+          [
+            17.24895031972384,
+            0.0
+          ],
+          [
+            18.248950380245237,
+            0.0
+          ],
+          [
+            22.286526155998054,
+            32.306314891287954
+          ],
+          [
+            26.32410193175087,
+            0.0
+          ],
+          [
+            27.324101932394925,
+            0.0
+          ],
+          [
+            31.361677708147745,
+            32.306314891287954
+          ],
+          [
+            35.399253483900566,
+            0.0
+          ],
+          [
+            35.89925310301127,
+            0.0
+          ],
+          [
+            40.497899999999994,
+            29.89416646715139
+          ],
+          [
+            41.47174999999999,
+            53.63896646715139
+          ],
+          [
+            -5.973849999999999,
+            53.63896646715139
+          ],
+          [
+            -5,
+            29.89416646715139
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ]
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ]
+          },
+          {
+            "endpoints": [
+              3,
+              4
+            ]
+          },
+          {
+            "endpoints": [
+              4,
+              5
+            ]
+          },
+          {
+            "endpoints": [
+              5,
+              6
+            ]
+          },
+          {
+            "endpoints": [
+              6,
+              7
+            ]
+          },
+          {
+            "endpoints": [
+              7,
+              8
+            ]
+          },
+          {
+            "endpoints": [
+              8,
+              9
+            ]
+          },
+          {
+            "endpoints": [
+              9,
+              10
+            ]
+          },
+          {
+            "endpoints": [
+              10,
+              11
+            ]
+          },
+          {
+            "endpoints": [
+              11,
+              12
+            ]
+          },
+          {
+            "endpoints": [
+              12,
+              13
+            ]
+          },
+          {
+            "endpoints": [
+              13,
+              14
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.7525666340420967,
+                  -0.03806289779528551
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              14,
+              15
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.49973793023039603,
+                  0.02049584107426199
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              15,
+              16
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              16,
+              17
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.5002620701418106,
+                  0.02049584106740956
+                ]
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              17,
+              0
+            ],
+            "curvature": {
+              "type": "quadratic",
+              "params": [
+                [
+                  0.2474333904944731,
+                  -0.038062900593807375
+                ]
+              ]
+            }
+          }
+        ],
+        "label": "leg"
+      }
+    },
+    "stitches": [
+      [
+        {
+          "panel": "skirt_back",
+          "edge": 3
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 4
+        }
+      ],
+      [
+        {
+          "panel": "skirt_back",
+          "edge": 6
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 7
+        }
+      ],
+      [
+        {
+          "panel": "skirt_back",
+          "edge": 9
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 10
+        }
+      ],
+      [
+        {
+          "panel": "skirt_back",
+          "edge": 12
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 13
+        }
+      ],
+      [
+        {
+          "panel": "skirt_front",
+          "edge": 17
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 0
+        }
+      ],
+      [
+        {
+          "panel": "skirt_front",
+          "edge": 16
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 1
+        }
+      ],
+      [
+        {
+          "panel": "skirt_front",
+          "edge": 14
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 15
+        }
+      ],
+      [
+        {
+          "panel": "skirt_front",
+          "edge": 13
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 16
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_0",
+          "edge": 2
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 1
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_0",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 2
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_1",
+          "edge": 2
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 4
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_1",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 5
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_2",
+          "edge": 2
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 7
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_2",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 8
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_3",
+          "edge": 2
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 10
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_front_3",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_front",
+          "edge": 11
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_3",
+          "edge": 0
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 19
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_3",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 18
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_2",
+          "edge": 0
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 22
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_2",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 21
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_1",
+          "edge": 0
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 25
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_1",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 24
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_0",
+          "edge": 0
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 28
+        }
+      ],
+      [
+        {
+          "panel": "ins_skirt_back_0",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_back",
+          "edge": 27
+        }
+      ]
+    ],
+    "panel_order": [
+      "ins_skirt_back_0",
+      "ins_skirt_front_0",
+      "ins_skirt_back_1",
+      "ins_skirt_front_1",
+      "skirt_back",
+      "skirt_front",
+      "ins_skirt_back_2",
+      "ins_skirt_front_2",
+      "ins_skirt_back_3",
+      "ins_skirt_front_3"
+    ]
+  },
+  "parameters": {},
+  "parameter_order": [],
+  "properties": {
+    "curvature_coords": "relative",
+    "normalize_panel_translation": false,
+    "normalized_edge_loops": true,
+    "units_in_meter": 100
+  }
+}

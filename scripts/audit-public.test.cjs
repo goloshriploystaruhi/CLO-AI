@@ -17,3 +17,12 @@ test('publication audit accepts a clean staged file and rejects a project artifa
  const h=fixture(t);fs.writeFileSync(path.join(h.root,'README.md'),'Синтетический пример');h.add('README.md');assert.equal(h.audit().status,0);
  fs.writeFileSync(path.join(h.root,'private.zprj'),'synthetic');h.add('private.zprj');const result=h.audit();assert.equal(result.status,1);assert(result.stderr.includes('private.zprj'));
 });
+test('nested caches and local configuration cannot enter the public tree',t=>{
+ const h=fixture(t);
+ for(const name of ['nested/research/notes.txt','docs/.env.local','nested/.runtime.json','tests/cache.sqlite-wal']){
+  const target=path.join(h.root,name);fs.mkdirSync(path.dirname(target),{recursive:true});
+  fs.writeFileSync(target,'synthetic');h.add(name);
+ }
+ const result=h.audit();assert.equal(result.status,1);
+ for(const name of ['notes.txt','.env.local','.runtime.json','cache.sqlite-wal'])assert(result.stderr.includes(name));
+});

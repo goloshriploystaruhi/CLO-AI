@@ -1,0 +1,793 @@
+{
+  "version": 1,
+  "name": "Экспериментальная куртка из библиотечных узлов",
+  "category": "jacket",
+  "parameters": {
+    "chest_ease_mm": 100,
+    "armhole_depth_mm": 230,
+    "body_length_mm": 605,
+    "pocket_width_mm": 115,
+    "pocket_depth_mm": 145,
+    "sleeve_length_mm": 570,
+    "biceps_width_mm": 343,
+    "cuff_left_mm": 232,
+    "cuff_right_mm": 232,
+    "hood_height_mm": 326,
+    "hood_depth_mm": 300,
+    "waistband_height_mm": 35,
+    "zip_width_mm": 42
+  },
+  "measurements": [
+    "chest"
+  ],
+  "variables": {
+    "panel_width": "(m_chest+p_chest_ease_mm)/4"
+  },
+  "seam_allowance_mm": 6,
+  "pieces": [
+    {
+      "role": "front_left",
+      "name": "front_left",
+      "points": {
+        "a": [
+          0,
+          86
+        ],
+        "b": [
+          88,
+          0
+        ],
+        "c": [
+          188,
+          24
+        ],
+        "d": [
+          "panel_width",
+          "p_armhole_depth_mm"
+        ],
+        "e": [
+          "panel_width-12",
+          "p_body_length_mm"
+        ],
+        "f": [
+          0,
+          "p_body_length_mm"
+        ],
+        "n1": [
+          44,
+          86
+        ],
+        "n2": [
+          88,
+          45
+        ],
+        "h1": [
+          179,
+          89
+        ],
+        "h2": [
+          "panel_width-43",
+          "p_armhole_depth_mm-27"
+        ]
+      },
+      "segments": [
+        {
+          "name": "neck",
+          "from": "a",
+          "to": "b",
+          "type": "cubic",
+          "controls": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "name": "shoulder",
+          "from": "b",
+          "to": "c",
+          "type": "line"
+        },
+        {
+          "name": "armhole",
+          "from": "c",
+          "to": "d",
+          "type": "cubic",
+          "controls": [
+            "h1",
+            "h2"
+          ]
+        },
+        {
+          "name": "side",
+          "from": "d",
+          "to": "e",
+          "type": "line"
+        },
+        {
+          "name": "hem",
+          "from": "e",
+          "to": "f",
+          "type": "line"
+        },
+        {
+          "name": "center",
+          "from": "f",
+          "to": "a",
+          "type": "line"
+        }
+      ],
+      "internal_lines": {
+        "pocket_trace": [
+          [
+            185,
+            305
+          ],
+          [
+            185,
+            "305+p_pocket_depth_mm"
+          ],
+          [
+            "185-p_pocket_width_mm",
+            "305+p_pocket_depth_mm"
+          ],
+          [
+            "185-p_pocket_width_mm",
+            305
+          ]
+        ]
+      }
+    },
+    {
+      "role": "front_right",
+      "name": "front_right",
+      "points": {
+        "a": [
+          0,
+          86
+        ],
+        "b": [
+          88,
+          0
+        ],
+        "c": [
+          188,
+          24
+        ],
+        "d": [
+          "panel_width",
+          "p_armhole_depth_mm"
+        ],
+        "e": [
+          "panel_width-12",
+          "p_body_length_mm"
+        ],
+        "f": [
+          0,
+          "p_body_length_mm"
+        ],
+        "n1": [
+          44,
+          86
+        ],
+        "n2": [
+          88,
+          45
+        ],
+        "h1": [
+          179,
+          89
+        ],
+        "h2": [
+          "panel_width-43",
+          "p_armhole_depth_mm-27"
+        ]
+      },
+      "segments": [
+        {
+          "name": "neck",
+          "from": "a",
+          "to": "b",
+          "type": "cubic",
+          "controls": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "name": "shoulder",
+          "from": "b",
+          "to": "c",
+          "type": "line"
+        },
+        {
+          "name": "armhole",
+          "from": "c",
+          "to": "d",
+          "type": "cubic",
+          "controls": [
+            "h1",
+            "h2"
+          ]
+        },
+        {
+          "name": "side",
+          "from": "d",
+          "to": "e",
+          "type": "line"
+        },
+        {
+          "name": "hem",
+          "from": "e",
+          "to": "f",
+          "type": "line"
+        },
+        {
+          "name": "center",
+          "from": "f",
+          "to": "a",
+          "type": "line"
+        }
+      ],
+      "mirror": "y"
+    },
+    {
+      "role": "back_left",
+      "name": "back_left",
+      "points": {
+        "a": [
+          0,
+          44
+        ],
+        "b": [
+          88,
+          0
+        ],
+        "c": [
+          188,
+          24
+        ],
+        "d": [
+          "panel_width",
+          "p_armhole_depth_mm"
+        ],
+        "e": [
+          "panel_width-12",
+          "p_body_length_mm"
+        ],
+        "f": [
+          0,
+          "p_body_length_mm"
+        ],
+        "n1": [
+          44,
+          44
+        ],
+        "n2": [
+          88,
+          24
+        ],
+        "h1": [
+          186,
+          89
+        ],
+        "h2": [
+          "panel_width-33",
+          "p_armhole_depth_mm-27"
+        ]
+      },
+      "segments": [
+        {
+          "name": "neck",
+          "from": "a",
+          "to": "b",
+          "type": "cubic",
+          "controls": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "name": "shoulder",
+          "from": "b",
+          "to": "c",
+          "type": "line"
+        },
+        {
+          "name": "armhole",
+          "from": "c",
+          "to": "d",
+          "type": "cubic",
+          "controls": [
+            "h1",
+            "h2"
+          ]
+        },
+        {
+          "name": "side",
+          "from": "d",
+          "to": "e",
+          "type": "line"
+        },
+        {
+          "name": "hem",
+          "from": "e",
+          "to": "f",
+          "type": "line"
+        },
+        {
+          "name": "center",
+          "from": "f",
+          "to": "a",
+          "type": "line"
+        }
+      ]
+    },
+    {
+      "role": "back_right",
+      "name": "back_right",
+      "points": {
+        "a": [
+          0,
+          44
+        ],
+        "b": [
+          88,
+          0
+        ],
+        "c": [
+          188,
+          24
+        ],
+        "d": [
+          "panel_width",
+          "p_armhole_depth_mm"
+        ],
+        "e": [
+          "panel_width-12",
+          "p_body_length_mm"
+        ],
+        "f": [
+          0,
+          "p_body_length_mm"
+        ],
+        "n1": [
+          44,
+          44
+        ],
+        "n2": [
+          88,
+          24
+        ],
+        "h1": [
+          186,
+          89
+        ],
+        "h2": [
+          "panel_width-33",
+          "p_armhole_depth_mm-27"
+        ]
+      },
+      "segments": [
+        {
+          "name": "neck",
+          "from": "a",
+          "to": "b",
+          "type": "cubic",
+          "controls": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "name": "shoulder",
+          "from": "b",
+          "to": "c",
+          "type": "line"
+        },
+        {
+          "name": "armhole",
+          "from": "c",
+          "to": "d",
+          "type": "cubic",
+          "controls": [
+            "h1",
+            "h2"
+          ]
+        },
+        {
+          "name": "side",
+          "from": "d",
+          "to": "e",
+          "type": "line"
+        },
+        {
+          "name": "hem",
+          "from": "e",
+          "to": "f",
+          "type": "line"
+        },
+        {
+          "name": "center",
+          "from": "f",
+          "to": "a",
+          "type": "line"
+        }
+      ],
+      "mirror": "y"
+    }
+  ],
+  "relations": [
+    {
+      "a": {
+        "piece": "front_left",
+        "seam": "shoulder"
+      },
+      "b": {
+        "piece": "back_left",
+        "seam": "shoulder"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front_left",
+        "seam": "side"
+      },
+      "b": {
+        "piece": "back_left",
+        "seam": "side"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front_right",
+        "seam": "shoulder"
+      },
+      "b": {
+        "piece": "back_right",
+        "seam": "shoulder"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "front_right",
+        "seam": "side"
+      },
+      "b": {
+        "piece": "back_right",
+        "seam": "side"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    },
+    {
+      "a": {
+        "piece": "back_left",
+        "seam": "center"
+      },
+      "b": {
+        "piece": "back_right",
+        "seam": "center"
+      },
+      "direction": "same",
+      "tolerance_mm": 0.05
+    }
+  ],
+  "components": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "body",
+        "name": "Корпус",
+        "roles": [
+          "front_left",
+          "front_right",
+          "back_left",
+          "back_right"
+        ],
+        "depends_on": [],
+        "parameters": [
+          "chest_ease_mm",
+          "armhole_depth_mm",
+          "body_length_mm",
+          "pocket_width_mm",
+          "pocket_depth_mm"
+        ]
+      },
+      {
+        "id": "sleeve_left",
+        "name": "Рукав left",
+        "roles": [
+          "sleeve_left"
+        ],
+        "depends_on": [],
+        "parameters": []
+      },
+      {
+        "id": "zipper",
+        "name": "Молния",
+        "roles": [
+          "zip_facing_left",
+          "zip_facing_right"
+        ],
+        "depends_on": [],
+        "parameters": []
+      },
+      {
+        "id": "sleeve_right",
+        "name": "Рукав right",
+        "roles": [
+          "sleeve_right"
+        ],
+        "depends_on": [],
+        "parameters": []
+      },
+      {
+        "id": "hood",
+        "name": "Капюшон",
+        "roles": [
+          "hood_left",
+          "hood_right"
+        ],
+        "depends_on": [],
+        "parameters": []
+      },
+      {
+        "id": "waist",
+        "name": "Пояс",
+        "roles": [
+          "waistband"
+        ],
+        "depends_on": [],
+        "parameters": []
+      },
+      {
+        "id": "pocket",
+        "name": "Карман",
+        "roles": [
+          "patch_pocket"
+        ],
+        "depends_on": [],
+        "parameters": []
+      }
+    ],
+    "interfaces": [
+      {
+        "id": "front_left_armhole",
+        "node": "body",
+        "piece": "front_left",
+        "seam": "armhole"
+      },
+      {
+        "id": "back_left_armhole",
+        "node": "body",
+        "piece": "back_left",
+        "seam": "armhole"
+      },
+      {
+        "id": "front_left_center",
+        "node": "body",
+        "piece": "front_left",
+        "seam": "center"
+      },
+      {
+        "id": "front_right_armhole",
+        "node": "body",
+        "piece": "front_right",
+        "seam": "armhole"
+      },
+      {
+        "id": "back_right_armhole",
+        "node": "body",
+        "piece": "back_right",
+        "seam": "armhole"
+      },
+      {
+        "id": "front_right_center",
+        "node": "body",
+        "piece": "front_right",
+        "seam": "center"
+      },
+      {
+        "id": "front_left_neck",
+        "node": "body",
+        "piece": "front_left",
+        "seam": "neck"
+      },
+      {
+        "id": "back_left_neck",
+        "node": "body",
+        "piece": "back_left",
+        "seam": "neck"
+      },
+      {
+        "id": "front_right_neck",
+        "node": "body",
+        "piece": "front_right",
+        "seam": "neck"
+      },
+      {
+        "id": "back_right_neck",
+        "node": "body",
+        "piece": "back_right",
+        "seam": "neck"
+      },
+      {
+        "id": "front_left_hem",
+        "node": "body",
+        "piece": "front_left",
+        "seam": "hem"
+      },
+      {
+        "id": "back_left_hem",
+        "node": "body",
+        "piece": "back_left",
+        "seam": "hem"
+      },
+      {
+        "id": "front_right_hem",
+        "node": "body",
+        "piece": "front_right",
+        "seam": "hem"
+      },
+      {
+        "id": "back_right_hem",
+        "node": "body",
+        "piece": "back_right",
+        "seam": "hem"
+      },
+      {
+        "id": "patch_site",
+        "node": "body",
+        "piece": "front_left",
+        "internal": "pocket_trace"
+      }
+    ],
+    "connections": [],
+    "library": [
+      {
+        "node": "sleeve_left",
+        "template": "set_in_sleeve_v1",
+        "roles": {
+          "sleeve": "sleeve_left"
+        },
+        "parameters": {
+          "length_mm": "sleeve_length_mm",
+          "biceps_width_mm": "biceps_width_mm",
+          "cuff_width_mm": "cuff_left_mm"
+        },
+        "hosts": {
+          "front": {
+            "interface": "front_left_armhole",
+            "direction": "reverse"
+          },
+          "back": {
+            "interface": "back_left_armhole",
+            "direction": "same"
+          }
+        }
+      },
+      {
+        "node": "zipper",
+        "template": "zipper_facing_v1",
+        "roles": {
+          "left": "zip_facing_left",
+          "right": "zip_facing_right"
+        },
+        "parameters": {
+          "width_mm": "zip_width_mm"
+        },
+        "hosts": {
+          "left": {
+            "interface": "front_left_center",
+            "direction": "same"
+          },
+          "right": {
+            "interface": "front_right_center",
+            "direction": "same"
+          }
+        }
+      },
+      {
+        "node": "sleeve_right",
+        "template": "set_in_sleeve_v1",
+        "roles": {
+          "sleeve": "sleeve_right"
+        },
+        "parameters": {
+          "length_mm": "sleeve_length_mm",
+          "biceps_width_mm": "biceps_width_mm",
+          "cuff_width_mm": "cuff_right_mm"
+        },
+        "hosts": {
+          "front": {
+            "interface": "front_right_armhole",
+            "direction": "reverse"
+          },
+          "back": {
+            "interface": "back_right_armhole",
+            "direction": "same"
+          }
+        },
+        "mirror": "y"
+      },
+      {
+        "node": "hood",
+        "template": "hood_two_panel_v1",
+        "roles": {
+          "left": "hood_left",
+          "right": "hood_right"
+        },
+        "parameters": {
+          "height_mm": "hood_height_mm",
+          "depth_mm": "hood_depth_mm"
+        },
+        "hosts": {
+          "left_front": {
+            "interface": "front_left_neck",
+            "direction": "same"
+          },
+          "left_back": {
+            "interface": "back_left_neck",
+            "direction": "reverse"
+          },
+          "right_front": {
+            "interface": "front_right_neck",
+            "direction": "same"
+          },
+          "right_back": {
+            "interface": "back_right_neck",
+            "direction": "reverse"
+          }
+        }
+      },
+      {
+        "node": "waist",
+        "template": "waistband_v1",
+        "roles": {
+          "band": "waistband"
+        },
+        "parameters": {
+          "height_mm": "waistband_height_mm"
+        },
+        "hosts": {
+          "left_front": {
+            "interface": "front_left_hem",
+            "direction": "reverse"
+          },
+          "left_back": {
+            "interface": "back_left_hem",
+            "direction": "same"
+          },
+          "right_front": {
+            "interface": "front_right_hem",
+            "direction": "same"
+          },
+          "right_back": {
+            "interface": "back_right_hem",
+            "direction": "reverse"
+          }
+        }
+      },
+      {
+        "node": "pocket",
+        "template": "patch_pocket_v1",
+        "roles": {
+          "pocket": "patch_pocket"
+        },
+        "parameters": {},
+        "hosts": {
+          "placement": {
+            "interface": "patch_site",
+            "direction": "same"
+          }
+        }
+      }
+    ]
+  }
+}

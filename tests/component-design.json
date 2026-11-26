@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "Синтетический стенд узлов — не выкройка одежды",
+  "category": "custom",
+  "parameters": {"body_width_mm": 300, "height_mm": 200, "sleeve_width_mm": 150, "pocket_width_mm": 80, "pocket_height_mm": 100},
+  "measurements": [],
+  "variables": {"joint_height": "p_height_mm"},
+  "pieces": [
+    {"role": "body", "name": "Основная панель стенда", "primitive": {"type": "rectangle", "width": "p_body_width_mm", "height": "p_height_mm"}},
+    {"role": "sleeve", "name": "Соединяемая панель стенда", "primitive": {"type": "rectangle", "width": "p_sleeve_width_mm", "height": "joint_height"}},
+    {"role": "pocket", "name": "Независимая панель стенда", "primitive": {"type": "rectangle", "width": "p_pocket_width_mm", "height": "p_pocket_height_mm"}}
+  ],
+  "assembly_groups": [["body", "sleeve"], ["pocket"]],
+  "components": {
+    "version": 1,
+    "nodes": [
+      {"id": "body", "name": "Основная панель", "roles": ["body"], "depends_on": [], "parameters": ["body_width_mm", "height_mm"]},
+      {"id": "sleeve", "name": "Сопрягаемая панель", "roles": ["sleeve"], "depends_on": ["body"], "parameters": ["sleeve_width_mm", "height_mm"]},
+      {"id": "pocket", "name": "Дополнительная панель", "roles": ["pocket"], "depends_on": ["body"], "parameters": ["pocket_width_mm", "pocket_height_mm"]}
+    ],
+    "interfaces": [
+      {"id": "body_join", "node": "body", "piece": "body", "seam": "right"},
+      {"id": "sleeve_join", "node": "sleeve", "piece": "sleeve", "seam": "left"}
+    ],
+    "connections": [{"id": "body_sleeve", "a": "body_join", "b": "sleeve_join", "direction": "reverse", "ease_mm": 0, "tolerance_mm": 0.1, "alignment": [0, 0.5, 1]}]
+  }
+}

@@ -1,0 +1,1096 @@
+{
+  "pattern": {
+    "panels": {
+      "skirt_panel_8": {
+        "translation": [
+          18.451663398631684,
+          108.32809999999999,
+          -8.88585276756088
+        ],
+        "rotation": [
+          180.0,
+          54.91866342509955,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_9": {
+        "translation": [
+          12.768947259144273,
+          108.32809999999999,
+          -16.011753416673812
+        ],
+        "rotation": [
+          180.0,
+          29.204377710813816,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_0": {
+        "translation": [
+          -20.47980130721911,
+          108.32809999999999,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          -80.63294913938529,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_5": {
+        "translation": [
+          12.768947259144275,
+          108.32809999999999,
+          16.011753416673812
+        ],
+        "rotation": [
+          0.0,
+          47.93847943204333,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_12": {
+        "translation": [
+          -12.768947259144275,
+          108.32809999999999,
+          -16.011753416673812
+        ],
+        "rotation": [
+          180.0,
+          -47.93847943204333,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_4": {
+        "translation": [
+          4.557184514122146,
+          108.32809999999999,
+          19.966329930345708
+        ],
+        "rotation": [
+          0.0,
+          22.224193717757615,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_11": {
+        "translation": [
+          -4.557184514122146,
+          108.32809999999999,
+          -19.966329930345708
+        ],
+        "rotation": [
+          180.0,
+          -22.224193717757615,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_13": {
+        "translation": [
+          -18.451663398631684,
+          108.32809999999999,
+          -8.885852767560884
+        ],
+        "rotation": [
+          180.0,
+          -73.65276514632909,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_6": {
+        "translation": [
+          18.451663398631684,
+          108.32809999999999,
+          8.885852767560884
+        ],
+        "rotation": [
+          0.0,
+          73.65276514632906,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_1": {
+        "translation": [
+          -18.451663398631684,
+          108.32809999999999,
+          8.885852767560882
+        ],
+        "rotation": [
+          0.0,
+          -54.91866342509958,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_10": {
+        "translation": [
+          4.5571845141221425,
+          108.32809999999999,
+          -19.966329930345708
+        ],
+        "rotation": [
+          180.0,
+          3.4900919965281005,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_2": {
+        "translation": [
+          -12.768947259144273,
+          108.32809999999999,
+          16.011753416673812
+        ],
+        "rotation": [
+          0.0,
+          -29.204377710813816,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_3": {
+        "translation": [
+          -4.5571845141221425,
+          108.32809999999999,
+          19.966329930345708
+        ],
+        "rotation": [
+          0.0,
+          -3.4900919965281005,
+          0.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      },
+      "skirt_panel_7": {
+        "translation": [
+          20.47980130721911,
+          108.32809999999999,
+          1.7763568394002505e-15
+        ],
+        "rotation": [
+          180.0,
+          80.63294913938527,
+          -180.0
+        ],
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            8.065402973181724,
+            0
+          ],
+          [
+            7.411011643702372,
+            5
+          ],
+          [
+            0.6543913294793531,
+            5
+          ]
+        ],
+        "edges": [
+          {
+            "endpoints": [
+              0,
+              1
+            ],
+            "curvature": {
+              "type": "circle",
+              "params": [
+                5.040876858238578,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "endpoints": [
+              1,
+              2
+            ]
+          },
+          {
+            "endpoints": [
+              2,
+              3
+            ],
+            "label": "lower_interface"
+          },
+          {
+            "endpoints": [
+              3,
+              0
+            ]
+          }
+        ],
+        "label": "leg"
+      }
+    },
+    "stitches": [
+      [
+        {
+          "panel": "skirt_panel_0",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_1",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_1",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_2",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_2",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_3",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_3",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_4",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_4",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_5",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_5",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_6",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_6",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_7",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_7",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_8",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_8",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_9",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_9",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_10",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_10",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_11",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_11",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_12",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_12",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_13",
+          "edge": 3
+        }
+      ],
+      [
+        {
+          "panel": "skirt_panel_13",
+          "edge": 1
+        },
+        {
+          "panel": "skirt_panel_0",
+          "edge": 3
+        }
+      ]
+    ],
+    "panel_order": [
+      "skirt_panel_12",
+      "skirt_panel_13",
+      "skirt_panel_0",
+      "skirt_panel_1",
+      "skirt_panel_10",
+      "skirt_panel_11",
+      "skirt_panel_2",
+      "skirt_panel_3",
+      "skirt_panel_9",
+      "skirt_panel_8",
+      "skirt_panel_5",
+      "skirt_panel_4",
+      "skirt_panel_7",
+      "skirt_panel_6"
+    ]
+  },
+  "parameters": {},
+  "parameter_order": [],
+  "properties": {
+    "curvature_coords": "relative",
+    "normalize_panel_translation": false,
+    "normalized_edge_loops": true,
+    "units_in_meter": 100
+  }
+}

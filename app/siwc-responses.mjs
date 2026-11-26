@@ -7,7 +7,7 @@ import { ChatGPTError, isObject } from "../vendor/siwc/packages/local/dist/error
 import { responseError } from './response-errors.mjs';
 export async function streamResponse(accessToken, options, signal) {
     const input = typeof options.input === "string" ? [{ role: "user", content: options.input }] : options.input;
-    validateInput(input);
+    validateInput(input,{maxImages:options.designReview===true?9:8});
     // The DevKit supplies the selected ChatGPT account's refreshed OAuth token.
     // Leave org/project unset; they are not placeholders for a Platform API account.
     const client = new OpenAI({

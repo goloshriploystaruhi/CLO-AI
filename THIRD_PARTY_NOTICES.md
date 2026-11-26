@@ -62,3 +62,11 @@ Copyright 2026 OpenAI. SDK commit 0a36fefeb913055c8c7a1a29b63d82b96b2e841a; fetc
 ## Lebowski
 
 Шрифт Pragmatica, распространяется без изменений с полным текстом оферты app/assets/fonts/License.txt.
+
+
+## GarmentCode и GarmentCodeData v2
+
+- Четыре примера из `assets/Patterns` GarmentCode. Автор Maria Korosteleva. Коммит `d449629979028123a5c4dc9e732a2ec19b7fce31`. Лицензия MIT приложена к примерам. [Репозиторий](https://github.com/maria-korosteleva/GarmentCode/tree/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/Patterns) · [MIT](tests/fixtures/garmentcode/LICENSE).
+- GarmentCodeData (v2), Maria Korosteleva, Fabian Kemper, Stephan Wenninger, ETH Zurich, 2024. Из релиза отобраны десять дизайнов, по два тела на дизайн. Исходные JSON и YAML сохранены без изменений. Один файл параметров хранится на пару после побайтной сверки. Конфигурация ткани перенесена в манифест из обоих файлов batch. [DOI](https://doi.org/10.3929/ethz-b-000690432) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Обе группы хранятся в `tests/fixtures/garmentcode` для проверки адаптера. Версии, источники и контрольные суммы записаны в [манифесте](tests/fixtures/garmentcode/manifest.json).

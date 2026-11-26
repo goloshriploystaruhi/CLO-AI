@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "source": "Original artificial benchmark, physical values prescribed before successful execution. No personal data and no output of the drafting engine used as a target.",
+  "quarter_order": [
+    "front_left",
+    "front_right",
+    "back_left",
+    "back_right"
+  ],
+  "examples": {
+    "level": {
+      "note": "Симметричные боковые контрольные точки, умеренный передний баланс.",
+      "profile": {
+        "id": "reference_level",
+        "metadata": {
+          "sex": "unspecified"
+        },
+        "measurements": {
+          "waist_arc_front_left": {
+            "value": 188,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_front_right": {
+            "value": 188,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_left": {
+            "value": 202,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_right": {
+            "value": 202,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_left": {
+            "value": 225,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_right": {
+            "value": 225,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_left": {
+            "value": 245,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_right": {
+            "value": 245,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_left": {
+            "value": 248,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_right": {
+            "value": 248,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_left": {
+            "value": 222,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_right": {
+            "value": 222,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_front": {
+            "value": 190,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_back": {
+            "value": 205,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_left": {
+            "value": 200,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_right": {
+            "value": 200,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_left": {
+            "value": 432,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_right": {
+            "value": 432,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_left": {
+            "value": 414,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_right": {
+            "value": 414,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_left": {
+            "value": 216,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_left": {
+            "value": 125,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_left": {
+            "value": 16,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_right": {
+            "value": 216,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_right": {
+            "value": 125,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_right": {
+            "value": 16,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          }
+        }
+      },
+      "targets": {
+        "skirt_hip": [
+          235,
+          235,
+          255,
+          255
+        ],
+        "skirt_waist": [
+          191,
+          191,
+          205,
+          205
+        ],
+        "skirt_waist_heights": [
+          190,
+          205,
+          200,
+          200
+        ],
+        "torso_chest": [
+          264,
+          264,
+          238,
+          238
+        ],
+        "torso_waist": [
+          198,
+          198,
+          212,
+          212
+        ],
+        "torso_balance": [
+          432,
+          432,
+          414,
+          414
+        ],
+        "slope_degrees": [
+          16,
+          16
+        ],
+        "shoulder_mm": [
+          125,
+          125
+        ],
+        "torso_side_mm": [
+          216,
+          216
+        ]
+      }
+    },
+    "anterior": {
+      "note": "Те же обхваты, больше объём спереди и увеличенная передняя вертикаль.",
+      "profile": {
+        "id": "reference_anterior",
+        "metadata": {
+          "sex": "unspecified"
+        },
+        "measurements": {
+          "waist_arc_front_left": {
+            "value": 207,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_front_right": {
+            "value": 207,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_left": {
+            "value": 183,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_right": {
+            "value": 183,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_left": {
+            "value": 247,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_right": {
+            "value": 247,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_left": {
+            "value": 223,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_right": {
+            "value": 223,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_left": {
+            "value": 269,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_right": {
+            "value": 269,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_left": {
+            "value": 201,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_right": {
+            "value": 201,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_front": {
+            "value": 212,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_back": {
+            "value": 184,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_left": {
+            "value": 201,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_right": {
+            "value": 201,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_left": {
+            "value": 470,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_right": {
+            "value": 470,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_left": {
+            "value": 402,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_right": {
+            "value": 402,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_left": {
+            "value": 210,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_left": {
+            "value": 125,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_left": {
+            "value": 20,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_right": {
+            "value": 210,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_right": {
+            "value": 125,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_right": {
+            "value": 20,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          }
+        }
+      },
+      "targets": {
+        "skirt_hip": [
+          257,
+          257,
+          233,
+          233
+        ],
+        "skirt_waist": [
+          210,
+          210,
+          186,
+          186
+        ],
+        "skirt_waist_heights": [
+          212,
+          184,
+          201,
+          201
+        ],
+        "torso_chest": [
+          285,
+          285,
+          217,
+          217
+        ],
+        "torso_waist": [
+          217,
+          217,
+          193,
+          193
+        ],
+        "torso_balance": [
+          470,
+          470,
+          402,
+          402
+        ],
+        "slope_degrees": [
+          20,
+          20
+        ],
+        "shoulder_mm": [
+          125,
+          125
+        ],
+        "torso_side_mm": [
+          210,
+          210
+        ]
+      }
+    },
+    "asymmetric": {
+      "note": "Те же обхваты, разные высоты и углы слева/справа, горизонтальное левое плечо.",
+      "profile": {
+        "id": "reference_asymmetric",
+        "metadata": {
+          "sex": "unspecified"
+        },
+        "measurements": {
+          "waist_arc_front_left": {
+            "value": 183,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_front_right": {
+            "value": 197,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_left": {
+            "value": 209,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "waist_arc_back_right": {
+            "value": 191,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_left": {
+            "value": 232,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_front_right": {
+            "value": 246,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_left": {
+            "value": 221,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_arc_back_right": {
+            "value": 241,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_left": {
+            "value": 239,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_front_right": {
+            "value": 263,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_left": {
+            "value": 227,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "chest_arc_back_right": {
+            "value": 211,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_front": {
+            "value": 185,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_back": {
+            "value": 210,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_left": {
+            "value": 185,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "hip_balance_right": {
+            "value": 212,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_left": {
+            "value": 438,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_front_right": {
+            "value": 466,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_left": {
+            "value": 422,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "torso_balance_back_right": {
+            "value": 403,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_left": {
+            "value": 205,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_left": {
+            "value": 121,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_left": {
+            "value": 0,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          },
+          "side_underarm_right": {
+            "value": 222,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_length_right": {
+            "value": 130,
+            "unit": "mm",
+            "source": "import",
+            "status": "verified"
+          },
+          "shoulder_slope_right": {
+            "value": 28,
+            "unit": "deg",
+            "source": "import",
+            "status": "verified"
+          }
+        }
+      },
+      "targets": {
+        "skirt_hip": [
+          242,
+          256,
+          231,
+          251
+        ],
+        "skirt_waist": [
+          186,
+          200,
+          212,
+          194
+        ],
+        "skirt_waist_heights": [
+          185,
+          210,
+          185,
+          212
+        ],
+        "torso_chest": [
+          255,
+          279,
+          243,
+          227
+        ],
+        "torso_waist": [
+          193,
+          207,
+          219,
+          201
+        ],
+        "torso_balance": [
+          438,
+          466,
+          422,
+          403
+        ],
+        "slope_degrees": [
+          0,
+          28
+        ],
+        "shoulder_mm": [
+          121,
+          130
+        ],
+        "torso_side_mm": [
+          205,
+          222
+        ]
+      }
+    }
+  }
+}

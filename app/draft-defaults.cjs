@@ -1,5 +1,5 @@
 // A disclosed reference mannequin for a draft, never values to write into a person's profile.
-const catalog=require('../construction-catalog.json');
+const catalog=require('../engine/construction-catalog.json');
 const reference={chest:960,shoulder_width:400,chest_width:340,back_width:380,armhole_depth:240,neck_base:370,biceps:300,hips:1000,front_waist_length:440,back_waist_length:420,bust_height:260,bust_spacing:180,waist_hip_length:200,waist:800,head:570,head_height:230,head_length:190,garment_waist_girth:840,seated_depth:310,waist_knee:620};
 function prepare(method,profile,parameters){
  const meta=catalog[method];if(!meta)throw Error('Неизвестная конструкция для приблизительного макета');

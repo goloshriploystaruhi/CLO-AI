@@ -70,6 +70,14 @@ class Cleanup:
         self.prefixes = set()
         for name in self.tracked:
             file = self.root/name
+            # A local checkout may still have the old paths in its index.
+            if not file.exists():
+                if file.parent == self.root/'app' and file.name.endswith('.test.cjs'):
+                    file = self.root/'tests/node'/file.name
+                elif file.parent == self.root/'app' and file.name.endswith('-smoke.cjs'):
+                    file = self.root/'tests/electron'/file.name
+                elif file.parent == self.root and file.name.startswith('test_'):
+                    file = self.root/'tests'/file.name
             if file.suffix not in ('.py', '.cjs', '.ps1') or not file.is_file() or name.startswith(('vendor/', 'research/')):continue
             try:lines = file.read_text('utf-8').splitlines()
             except (OSError, UnicodeError):continue
@@ -120,7 +128,7 @@ class Cleanup:
         if not match:return False
         entry = (bootstrap.parent/json.loads(match.group(1))).resolve()
         if self.root not in entry.parents or entry == self.root/'app/main.cjs':return False
-        test = entry.parent == self.root/'app' and entry.name.endswith('-smoke.cjs')
+        test = entry.parent in (self.root/'app', self.root/'tests/electron') and entry.name.endswith('-smoke.cjs')
         standalone = entry.parent.name == 'app' and entry.parent.parent.parent == self.root/'research' and entry.parent.parent.name.startswith('автономный запуск & пробелы ')
         if not (test or standalone):return False
         paths, complete = self.active
@@ -134,7 +142,7 @@ class Cleanup:
                 if entry.name.endswith('-checks'):continue  # Stable smoke-test reports, not mkdtemp ownership.
                 if entry.is_dir() and any(entry.name.startswith(p) and re.fullmatch('[a-zA-Z0-9_]{6,12}', entry.name[len(p):]) for p in self.prefixes):
                     if self.now-entry.stat().st_mtime >= age_hours*3600:candidates.append((entry, 'old-test-workspace'))
-        for directory in (self.root/'__pycache__', self.root/'engineering/__pycache__', self.root/'third_party/pattern-making/scripts/__pycache__'):
+        for directory in (self.root/'__pycache__', self.root/'engine/__pycache__', self.root/'engine/engineering/__pycache__', self.root/'tests/__pycache__', self.root/'tools/__pycache__', self.root/'third_party/pattern-making/scripts/__pycache__'):
             if directory.is_dir():candidates.append((directory, 'python-cache'))
         if runtimes:
             base = self.root/'vendor/siwc/node_modules/electron/dist/.clo-ai'

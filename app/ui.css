@@ -207,6 +207,7 @@ main {
   overflow-y:auto;
   overflow-x:hidden;
   scrollbar-gutter:stable;
+  overflow-anchor:none;
   margin-right:calc(-1 * var(--s4));
   padding-right:var(--s4);
   overscroll-behavior:contain
@@ -266,7 +267,7 @@ main {
 .message-body code {
   font:inherit
 }
-.message-error,.message-assistant,.message-success {
+.message-error,.message-assistant,.message-success,.message-progress {
   color:var(--primary)
 }
 .message details {
@@ -363,6 +364,10 @@ main {
 #send:disabled {
   color:var(--inactive)
 }
+#send[type=button] {
+  color:var(--secondary);
+  --hover-color:var(--secondary)
+}
 .reference-list {
   display:flex;
   gap:var(--s4);
@@ -450,28 +455,43 @@ main {
 .chat-actions button[aria-busy=true],.operation[data-state=pending] {
   animation:breathe 1.6s ease-in-out infinite
 }
+.chat-status {
+  display:flex;
+  flex:none;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--s8);
+  font-size:var(--body);
+  line-height:var(--lh)
+}
+.chat-status:has(> :not([hidden])) {padding-bottom:var(--s4)}
 .operation {
-  flex:0 0 auto;
-  max-height:32px;
-  overflow:auto;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
   color:var(--secondary);
-  margin-bottom:var(--s4)
 }
 .operation[data-state=error] {
   color:var(--secondary)
 }
-.operation[data-state=neutral],.operation[data-state=success] {
-  display:none
-}
 .latest {
-  position:absolute;
-  right:var(--s4);
-  bottom:calc(var(--composer-size,var(--composer-height)) + var(--s8));
-  transition:bottom var(--quiet-enter,200ms) var(--quiet-easeIn,cubic-bezier(0,0,.38,.9));
+  flex:none;
+  margin-left:auto;
+  line-height:inherit;
   color:var(--secondary);
   --hover-color:var(--primary);
-  background:var(--background);
-  padding:var(--s4)
+}
+.work-progress {
+  color:var(--secondary);
+  font-size:var(--body);
+  line-height:var(--lh)
+}
+.work-progress summary {width:fit-content;cursor:pointer}
+.work-progress ol {
+  margin-top:var(--s4);
+  padding-left:var(--s18);
+  overflow-wrap:anywhere
 }
 .notice {
   font-size:var(--body);

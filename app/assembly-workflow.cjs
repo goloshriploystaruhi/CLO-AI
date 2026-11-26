@@ -1,5 +1,8 @@
 const {randomUUID,createHash}=require('node:crypto');
-const fingerprint=g=>createHash('sha256').update(JSON.stringify(g.bindings)).digest('hex');
+const fingerprint=g=>createHash('sha256').update(JSON.stringify({
+ bindings:g.bindings,quality:g.qa_report?.quality?.quality_fingerprint,material:g.material,
+ piece_materials:g.pieces?.map(p=>p.material),material_parameter:g.parameters?.material
+})).digest('hex');
 function publicOffer(g){const a=g.assembly;return a?{id:a.id,garment_id:g.id,name:g.name,version:g.version,status:a.status,report:a.report||null}:null;}
 function offer(store,g,ticket){g.assembly={id:randomUUID(),ticket,version:g.version,binding_hash:fingerprint(g),status:'offered',created_at:new Date().toISOString()};store.save();return publicOffer(g);}
 function current(store,runtime,arg){
@@ -19,9 +22,9 @@ function prepare(store,runtime,arg){
  return {id:randomUUID(),operation,assembly_id:a.id,garment:JSON.parse(JSON.stringify(g)),targets:g.bindings,patterns:[],project_ticket:ticket,project_guard:runtime.nativeGuard(ticket),...(arg.action==='simulate'?{confirmed_simulation:true,manual_scene_confirmed:true,simulation_steps:100}:{})};
 }
 function commit(store,job,result){
- const g=store.data.garments.find(g=>g.id===job.garment.id);if(!g||g.version!==job.garment.version||g.assembly?.id!==job.assembly_id)return;
+ const g=store.data.garments.find(g=>g.id===job.garment.id);if(!g||g.version!==job.garment.version||g.assembly?.id!==job.assembly_id||g.assembly.binding_hash!==fingerprint(g))return;
  g.assembly.status=result.error?'failed':result.assembly?.status||'failed';g.assembly.report=result.assembly||{text:result.error};g.assembly.updated_at=new Date().toISOString();
- if(job.operation==='simulate_confirmed'){g.integration={...g.integration,simulation:result.assembly?.simulation_status||(result.transaction?.requires_manual_recovery?'unconfirmed':'not_run'),simulation_steps:100,sewing:'manual_attested',arrangement:'manual_attested'};}
+ if(job.operation==='simulate_confirmed'){g.integration={...g.integration,simulation:result.assembly?.simulation_status||(result.transaction?.requires_manual_recovery?'unconfirmed':'not_run'),simulation_steps:100,sewing:'manual_attested',arrangement:'manual_attested',scene_evidence_status:'historical_only'};}
  store.save();
 }
 function summary(result){return {kind:result.error||result.assembly?.status==='simulation_unconfirmed'?'error':result.assembly?.status==='simulation_steps_completed'?'success':'assistant',text:result.error||result.assembly?.text||'Результат сборки не подтверждён. Проверьте CLO.'};}

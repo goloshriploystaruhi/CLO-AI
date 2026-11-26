@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "purpose": "Development fixtures for static pattern import and geometric verification.",
+  "repository_examples": {
+    "project": "GarmentCode",
+    "repository": "https://github.com/maria-korosteleva/GarmentCode",
+    "commit": "d449629979028123a5c4dc9e732a2ec19b7fce31",
+    "license": "MIT",
+    "license_file": {
+      "path": "LICENSE",
+      "bytes": 1074,
+      "sha256": "18da3e9ecad0bc2fc9ea28fb66b57913457da76b52d5236924588a64b1f2b7d3",
+      "git_blob": "c35600839d01ba0f3f37be2d0f8754fa51e07598",
+      "source_path": "LICENSE"
+    },
+    "fixtures": [
+      {
+        "id": "dress_pencil",
+        "local_split": "development",
+        "body": null,
+        "material": null,
+        "specification": {
+          "path": "dress_pencil_specification.json",
+          "bytes": 21763,
+          "sha256": "f9122f3806315056d13e2e409ff427b3a803e619b4dfbb6c39c073a93feea040",
+          "git_blob": "a10b8c84a9e518b1835c5a49a0ecaa5b5b8aff72",
+          "source_path": "assets/Patterns/dress_pencil_specification.json",
+          "source_url": "https://raw.githubusercontent.com/maria-korosteleva/GarmentCode/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/Patterns/dress_pencil_specification.json",
+          "inventory": {
+            "units_in_meter": 100,
+            "curvature_coords": "relative",
+            "panels": 6,
+            "edges": 60,
+            "stitches": 23,
+            "curves": {
+              "cubic": 4,
+              "line": 40,
+              "quadratic": 16
+            },
+            "stitch_extra_fields": {}
+          }
+        }
+      },
+      {
+        "id": "hoody_mean",
+        "local_split": "development",
+        "body": null,
+        "material": null,
+        "specification": {
+          "path": "hoody_mean_specification.json",
+          "bytes": 13682,
+          "sha256": "44945597623bd50dc726231e7b59a6bca3f05fd9c5cdea85becd3c59fb24976f",
+          "git_blob": "9745bdbf0df2b5f8571ac4845008e0f07fefb2b8",
+          "source_path": "assets/Patterns/hoody_mean_specification.json",
+          "source_url": "https://raw.githubusercontent.com/maria-korosteleva/GarmentCode/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/Patterns/hoody_mean_specification.json",
+          "inventory": {
+            "units_in_meter": 100,
+            "curvature_coords": "relative",
+            "panels": 6,
+            "edges": 34,
+            "stitches": 12,
+            "curves": {
+              "circle": 4,
+              "cubic": 8,
+              "line": 20,
+              "quadratic": 2
+            },
+            "stitch_extra_fields": {}
+          }
+        }
+      },
+      {
+        "id": "js_mean_all",
+        "local_split": "development",
+        "body": null,
+        "material": null,
+        "specification": {
+          "path": "js_mean_all_specification.json",
+          "bytes": 47820,
+          "sha256": "1e18ff13f57f7e6acddbb03846bad88860e8df2db6338e6590e360abfd317190",
+          "git_blob": "c0a8fd506bb730586a3ad4d386ed9cf7baf582fc",
+          "source_path": "assets/Patterns/js_mean_all_specification.json",
+          "source_url": "https://raw.githubusercontent.com/maria-korosteleva/GarmentCode/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/Patterns/js_mean_all_specification.json",
+          "inventory": {
+            "units_in_meter": 100,
+            "curvature_coords": "relative",
+            "panels": 12,
+            "edges": 126,
+            "stitches": 57,
+            "curves": {
+              "circle": 4,
+              "cubic": 16,
+              "line": 84,
+              "quadratic": 22
+            },
+            "stitch_extra_fields": {}
+          }
+        }
+      },
+      {
+        "id": "shirt_mean",
+        "local_split": "development",
+        "body": null,
+        "material": null,
+        "specification": {
+          "path": "shirt_mean_specification.json",
+          "bytes": 20416,
+          "sha256": "048aac4e8b90ffcda38f2b928eebe6354c48a4528ed7f31a885ce38e38ccf88e",
+          "git_blob": "b8c7c10fe57c02cebef974cd1385022095c096d9",
+          "source_path": "assets/Patterns/shirt_mean_specification.json",
+          "source_url": "https://raw.githubusercontent.com/maria-korosteleva/GarmentCode/d449629979028123a5c4dc9e732a2ec19b7fce31/assets/Patterns/shirt_mean_specification.json",
+          "inventory": {
+            "units_in_meter": 100,
+            "curvature_coords": "relative",
+            "panels": 8,
+            "edges": 48,
+            "stitches": 18,
+            "curves": {
+              "cubic": 16,
+              "line": 28,
+              "quadratic": 4
+            },
+            "stitch_extra_fields": {}
+          }
+        }
+      }
+    ]
+  },
+  "dataset_v2": {
+    "title": "GarmentCodeData (v2): A Dataset of 3D Made-to-Measure Garments With Sewing Patterns",
+    "release": "v2 (2024-09-04)",
+    "doi": "10.3929/ethz-b-000690432",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "publisher": "ETH Zurich",
+    "attribution": "Maria Korosteleva, Fabian Kemper, Stephan Wenninger et al.",
+    "record": "https://www.research-collection.ethz.ch/items/9d16a4da-0d30-4963-8842-af20fcf82899",
+    "official_share": "https://libdrive.ethz.ch/index.php/s/4UtC8smtLOGwKoZ",
+    "official_split": {
+      "url": "https://libdrive.ethz.ch/index.php/s/4UtC8smtLOGwKoZ/download?path=%2F&files=GarmentCodeData_v2_official_train_valid_test_data_split.json",
+      "sha256": "4a8a591a1112bd635324bc04b19a7871ac7fa88d0426fa020076dbe4bc584b8f",
+      "bytes": 6074953,
+      "pair_basis": "The release lists the canonical default_body path for each design. The paired random_body geometry is grouped by batch and ID with byte-identical design parameters verified in both archives."
+    },
+    "selection": "Ten varied paired training designs selected from complete records visible in the first 48 MiB of each batch-0 archive. All are open development fixtures and excluded from holdout.",
+    "materials": {
+      "batch-0": {
+        "source": "sim.config.material in both batch-0 body metadata files",
+        "simulation_parameters": {
+          "garment_tri_ka": 10000.0,
+          "garment_edge_ke": 1.0,
+          "garment_tri_ke": 10000.0,
+          "spring_ke": 50000.0,
+          "garment_edge_kd": 10.0,
+          "garment_tri_kd": 1.0,
+          "spring_kd": 10.0,
+          "fabric_density": 1.0,
+          "fabric_thickness": 0.1,
+          "fabric_friction": 0.5
+        }
+      }
+    },
+    "archives": {
+      "default_body": {
+        "url": "https://libdrive.ethz.ch/public.php/webdav/GarmentCodeData_v2/garments_5000_0/default_body/data.tar.gz",
+        "http_status": 206,
+        "etag": "\"9ddd442be7fea61d1b79883da1e1b71c\"",
+        "archive_bytes": 5121727032,
+        "requested_range": [
+          0,
+          50331647
+        ],
+        "range_sha256": "5c8ea6c3fc162b06931e30cce0f3b33cc2726b2102873c8bf76116b88ab76a54",
+        "batch_properties_url": "https://libdrive.ethz.ch/public.php/webdav/GarmentCodeData_v2/garments_5000_0/default_body/dataset_properties_default_body.yaml",
+        "batch_properties_sha256": "c4dd7281faeb2472c4360ffe036705ad36e5cc994fdd7e598a8ea9077edaf79d"
+      },
+      "random_body": {
+        "url": "https://libdrive.ethz.ch/public.php/webdav/GarmentCodeData_v2/garments_5000_0/random_body/data.tar.gz",
+        "http_status": 206,
+        "etag": "\"e8a732d1412d98433d1d531f13b064dc\"",
+        "archive_bytes": 4911205625,
+        "requested_range": [
+          0,
+          50331647
+        ],
+        "range_sha256": "1d79e0c290eec989c8214e024bbdf6f7a9930f09c5dd9cd5223d76b4d0ae610f",
+        "batch_properties_url": "https://libdrive.ethz.ch/public.php/webdav/GarmentCodeData_v2/garments_5000_0/random_body/dataset_properties_random_body.yaml",
+        "batch_properties_sha256": "837fd4934e527aca872ff6e6d18895ff859943a82b11ce49504757f0dbdba69b"
+      }
+    },
+    "designs": [
+      {
+        "id": "rand_023FMIGQK0",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_023FMIGQK0",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": "Shirt",
+          "wb": null,
+          "bottom": "SkirtLevels"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_023FMIGQK0/default_body/rand_023FMIGQK0_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_023FMIGQK0/rand_023FMIGQK0_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_023FMIGQK0/default_body/rand_023FMIGQK0_specification.json",
+              "bytes": 26898,
+              "sha256": "57c0970ed806b16f9edf09ea9245010c5cda43ac6aefd1c97d92006041b64b38",
+              "archive_member": "./rand_023FMIGQK0/rand_023FMIGQK0_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 14,
+                "edges": 64,
+                "stitches": 27,
+                "curves": {
+                  "circle": 22,
+                  "cubic": 4,
+                  "line": 36,
+                  "quadratic": 2
+                },
+                "stitch_extra_fields": {
+                  "\"right_wrong\"": 4
+                }
+              }
+            }
+          },
+          "random_body": {
+            "body": "01516_straight",
+            "body_measurements": {
+              "path": "v2/rand_023FMIGQK0/random_body/rand_023FMIGQK0_body_measurements.yaml",
+              "bytes": 795,
+              "sha256": "2e8e3cb99cc636b9261d9c2a6ab1bd1e7703f09e5ee0df05a68758636a52b902",
+              "archive_member": "./rand_023FMIGQK0/rand_023FMIGQK0_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_023FMIGQK0/random_body/rand_023FMIGQK0_specification.json",
+              "bytes": 26839,
+              "sha256": "04d4b18fe5f6197e6edf4eb8680306717d3c4b4393065ce5f5df4e5f7eeefb21",
+              "archive_member": "./rand_023FMIGQK0/rand_023FMIGQK0_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 14,
+                "edges": 64,
+                "stitches": 27,
+                "curves": {
+                  "circle": 22,
+                  "cubic": 4,
+                  "line": 36,
+                  "quadratic": 2
+                },
+                "stitch_extra_fields": {
+                  "\"right_wrong\"": 4
+                }
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_023FMIGQK0/rand_023FMIGQK0_design_params.yaml",
+          "bytes": 15228,
+          "sha256": "2c187fdced1b0d761433cbd634f3c61963816d6e18506f9871195f9bd066954d",
+          "archive_members": {
+            "default_body": "./rand_023FMIGQK0/rand_023FMIGQK0_design_params.yaml",
+            "random_body": "./rand_023FMIGQK0/rand_023FMIGQK0_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_033UAN6C0K",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_033UAN6C0K",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": null,
+          "wb": null,
+          "bottom": "Pants"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_033UAN6C0K/default_body/rand_033UAN6C0K_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_033UAN6C0K/rand_033UAN6C0K_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_033UAN6C0K/default_body/rand_033UAN6C0K_specification.json",
+              "bytes": 25825,
+              "sha256": "06c9cd3c0e97e0dd96c4adc3e881a5329da24b93474b49ae50a96d99b3322ea0",
+              "archive_member": "./rand_033UAN6C0K/rand_033UAN6C0K_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 12,
+                "edges": 76,
+                "stitches": 32,
+                "curves": {
+                  "line": 64,
+                  "quadratic": 12
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "03079_apart",
+            "body_measurements": {
+              "path": "v2/rand_033UAN6C0K/random_body/rand_033UAN6C0K_body_measurements.yaml",
+              "bytes": 808,
+              "sha256": "19b55f2acfc15b903ebd745a9dfae7f43d4ca16da0ab98852be048f943fbf343",
+              "archive_member": "./rand_033UAN6C0K/rand_033UAN6C0K_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_033UAN6C0K/random_body/rand_033UAN6C0K_specification.json",
+              "bytes": 26437,
+              "sha256": "9038a0a3757600578b32dbee21e591bc7ab95fbb22c42c2c10ab4ae6f8b20cdc",
+              "archive_member": "./rand_033UAN6C0K/rand_033UAN6C0K_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 12,
+                "edges": 78,
+                "stitches": 32,
+                "curves": {
+                  "line": 66,
+                  "quadratic": 12
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_033UAN6C0K/rand_033UAN6C0K_design_params.yaml",
+          "bytes": 15377,
+          "sha256": "2203240f059100af731ecbbc25f6a1f558d6aa32ff17e642a89a42c4813f875c",
+          "archive_members": {
+            "default_body": "./rand_033UAN6C0K/rand_033UAN6C0K_design_params.yaml",
+            "random_body": "./rand_033UAN6C0K/rand_033UAN6C0K_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_03EQU44RFB",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_03EQU44RFB",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": "Shirt",
+          "wb": "FittedWB",
+          "bottom": "AsymmSkirtCircle"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_03EQU44RFB/default_body/rand_03EQU44RFB_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_03EQU44RFB/rand_03EQU44RFB_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_03EQU44RFB/default_body/rand_03EQU44RFB_specification.json",
+              "bytes": 22861,
+              "sha256": "31630a0314688dc41e993d79119089367876563ed307a272f10e9ef796cbc49b",
+              "archive_member": "./rand_03EQU44RFB/rand_03EQU44RFB_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 59,
+                "stitches": 22,
+                "curves": {
+                  "circle": 15,
+                  "cubic": 4,
+                  "line": 38,
+                  "quadratic": 2
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "00324_straight",
+            "body_measurements": {
+              "path": "v2/rand_03EQU44RFB/random_body/rand_03EQU44RFB_body_measurements.yaml",
+              "bytes": 802,
+              "sha256": "f18bb6e6010bc6cb3503b58e055198db32d51ff658877852a40c667775bdbca7",
+              "archive_member": "./rand_03EQU44RFB/rand_03EQU44RFB_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_03EQU44RFB/random_body/rand_03EQU44RFB_specification.json",
+              "bytes": 22875,
+              "sha256": "85c9da3d6b5087c7ff07bdbad1b455edd8ef634fc826c666077d6b6bd455a79e",
+              "archive_member": "./rand_03EQU44RFB/rand_03EQU44RFB_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 59,
+                "stitches": 22,
+                "curves": {
+                  "circle": 15,
+                  "cubic": 4,
+                  "line": 38,
+                  "quadratic": 2
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_03EQU44RFB/rand_03EQU44RFB_design_params.yaml",
+          "bytes": 15334,
+          "sha256": "b951941cc67f5340afe6ead3f3f9e92b8eb741db598a296ccba40d9141108673",
+          "archive_members": {
+            "default_body": "./rand_03EQU44RFB/rand_03EQU44RFB_design_params.yaml",
+            "random_body": "./rand_03EQU44RFB/rand_03EQU44RFB_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_04IMMO8WDD",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_04IMMO8WDD",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": null,
+          "wb": null,
+          "bottom": "GodetSkirt"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_04IMMO8WDD/default_body/rand_04IMMO8WDD_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_04IMMO8WDD/rand_04IMMO8WDD_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_04IMMO8WDD/default_body/rand_04IMMO8WDD_specification.json",
+              "bytes": 22136,
+              "sha256": "267e8f9978cfd278d2e8d11cf37db1ccce756771ef4d29ab5f9c7a3207bc7ac4",
+              "archive_member": "./rand_04IMMO8WDD/rand_04IMMO8WDD_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 72,
+                "stitches": 24,
+                "curves": {
+                  "line": 64,
+                  "quadratic": 8
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "02147_straight",
+            "body_measurements": {
+              "path": "v2/rand_04IMMO8WDD/random_body/rand_04IMMO8WDD_body_measurements.yaml",
+              "bytes": 825,
+              "sha256": "b2f62b265355023d027befa1a52c1bb0873cf7ad5a2b3db7f3fc861cd60c6984",
+              "archive_member": "./rand_04IMMO8WDD/rand_04IMMO8WDD_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_04IMMO8WDD/random_body/rand_04IMMO8WDD_specification.json",
+              "bytes": 22164,
+              "sha256": "556a57c0430f424a42b00850b2741970b41e8dde67bccd746a7c00dd4dada10a",
+              "archive_member": "./rand_04IMMO8WDD/rand_04IMMO8WDD_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 72,
+                "stitches": 24,
+                "curves": {
+                  "line": 64,
+                  "quadratic": 8
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_04IMMO8WDD/rand_04IMMO8WDD_design_params.yaml",
+          "bytes": 15120,
+          "sha256": "6fa50f310a39417c6ff913e0da162332cbe5cd51b8377124e9a8701b0ec6a0c7",
+          "archive_members": {
+            "default_body": "./rand_04IMMO8WDD/rand_04IMMO8WDD_design_params.yaml",
+            "random_body": "./rand_04IMMO8WDD/rand_04IMMO8WDD_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_05H6WP8PJX",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_05H6WP8PJX",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": "FittedShirt",
+          "wb": "StraightWB",
+          "bottom": null
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_05H6WP8PJX/default_body/rand_05H6WP8PJX_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_05H6WP8PJX/rand_05H6WP8PJX_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_05H6WP8PJX/default_body/rand_05H6WP8PJX_specification.json",
+              "bytes": 30534,
+              "sha256": "cdaceee1372fb14eb525dd7ce0e0851c52ee762b50f6795c8221c40403e71976",
+              "archive_member": "./rand_05H6WP8PJX/rand_05H6WP8PJX_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 86,
+                "stitches": 38,
+                "curves": {
+                  "circle": 4,
+                  "cubic": 8,
+                  "line": 68,
+                  "quadratic": 6
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "04987_straight",
+            "body_measurements": {
+              "path": "v2/rand_05H6WP8PJX/random_body/rand_05H6WP8PJX_body_measurements.yaml",
+              "bytes": 822,
+              "sha256": "345dbd652020b0641ef9f21d430d631f8dac81417e815375631b818ffef82c6e",
+              "archive_member": "./rand_05H6WP8PJX/rand_05H6WP8PJX_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_05H6WP8PJX/random_body/rand_05H6WP8PJX_specification.json",
+              "bytes": 33121,
+              "sha256": "a88e90aff6b53786aebbad097e01d1680606177f5971adab678e8955ec6a3084",
+              "archive_member": "./rand_05H6WP8PJX/rand_05H6WP8PJX_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 10,
+                "edges": 90,
+                "stitches": 40,
+                "curves": {
+                  "circle": 4,
+                  "cubic": 12,
+                  "line": 68,
+                  "quadratic": 6
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_05H6WP8PJX/rand_05H6WP8PJX_design_params.yaml",
+          "bytes": 15348,
+          "sha256": "03fc48e51ca9f95ecea93669c63d278503eebbb808e9e0eb62f5fc114eca39ce",
+          "archive_members": {
+            "default_body": "./rand_05H6WP8PJX/rand_05H6WP8PJX_design_params.yaml",
+            "random_body": "./rand_05H6WP8PJX/rand_05H6WP8PJX_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_072Z1RD0W5",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_072Z1RD0W5",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": "FittedShirt",
+          "wb": null,
+          "bottom": "GodetSkirt"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_072Z1RD0W5/default_body/rand_072Z1RD0W5_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_072Z1RD0W5/rand_072Z1RD0W5_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_072Z1RD0W5/default_body/rand_072Z1RD0W5_specification.json",
+              "bytes": 58314,
+              "sha256": "84f479ad0a6291fb31b577382880c968d380f96a5c5607f24eebc76fa6ebf646",
+              "archive_member": "./rand_072Z1RD0W5/rand_072Z1RD0W5_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 26,
+                "edges": 174,
+                "stitches": 74,
+                "curves": {
+                  "circle": 4,
+                  "cubic": 8,
+                  "line": 152,
+                  "quadratic": 10
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "01562_straight",
+            "body_measurements": {
+              "path": "v2/rand_072Z1RD0W5/random_body/rand_072Z1RD0W5_body_measurements.yaml",
+              "bytes": 821,
+              "sha256": "0e9194b42cbe33050f71dd0aa5c531082f55b1680fbea6651176e493efe8cec1",
+              "archive_member": "./rand_072Z1RD0W5/rand_072Z1RD0W5_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_072Z1RD0W5/random_body/rand_072Z1RD0W5_specification.json",
+              "bytes": 61775,
+              "sha256": "9ecf03b121aa928a0d381cfd028888204900a86307c394eed3901234ca8ac27b",
+              "archive_member": "./rand_072Z1RD0W5/rand_072Z1RD0W5_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 26,
+                "edges": 182,
+                "stitches": 78,
+                "curves": {
+                  "circle": 4,
+                  "cubic": 12,
+                  "line": 156,
+                  "quadratic": 10
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_072Z1RD0W5/rand_072Z1RD0W5_design_params.yaml",
+          "bytes": 15160,
+          "sha256": "181c6d1d9673a2472be0ecb1c495c75702f79ec9d52cec256abb29c9883816cc",
+          "archive_members": {
+            "default_body": "./rand_072Z1RD0W5/rand_072Z1RD0W5_design_params.yaml",
+            "random_body": "./rand_072Z1RD0W5/rand_072Z1RD0W5_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_07JYAR0G1P",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_07JYAR0G1P",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": null,
+          "wb": null,
+          "bottom": "SkirtManyPanels"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_07JYAR0G1P/default_body/rand_07JYAR0G1P_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_07JYAR0G1P/rand_07JYAR0G1P_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_07JYAR0G1P/default_body/rand_07JYAR0G1P_specification.json",
+              "bytes": 20161,
+              "sha256": "3f75a7399db0f3d303bb5fc2ba2df4d5df26d9425f9ca21ff26b71d6534a1c5f",
+              "archive_member": "./rand_07JYAR0G1P/rand_07JYAR0G1P_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 14,
+                "edges": 56,
+                "stitches": 14,
+                "curves": {
+                  "circle": 14,
+                  "line": 42
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "03058_straight",
+            "body_measurements": {
+              "path": "v2/rand_07JYAR0G1P/random_body/rand_07JYAR0G1P_body_measurements.yaml",
+              "bytes": 814,
+              "sha256": "bbfc59a86aa3ec07be48e4828410182ee5eabf0f81ecca780049a4407f7d1f73",
+              "archive_member": "./rand_07JYAR0G1P/rand_07JYAR0G1P_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_07JYAR0G1P/random_body/rand_07JYAR0G1P_specification.json",
+              "bytes": 20182,
+              "sha256": "62f292c2fd58c3f34b51f76e844d9180a5043b397a82439b8789b5c278b25a1e",
+              "archive_member": "./rand_07JYAR0G1P/rand_07JYAR0G1P_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 14,
+                "edges": 56,
+                "stitches": 14,
+                "curves": {
+                  "circle": 14,
+                  "line": 42
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_07JYAR0G1P/rand_07JYAR0G1P_design_params.yaml",
+          "bytes": 15402,
+          "sha256": "a078121a9b0c17fdf6597c65f70d2d0e8da0a4914f140c200e89e5636a47090e",
+          "archive_members": {
+            "default_body": "./rand_07JYAR0G1P/rand_07JYAR0G1P_design_params.yaml",
+            "random_body": "./rand_07JYAR0G1P/rand_07JYAR0G1P_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_07LSZ9ASL3",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_07LSZ9ASL3",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": null,
+          "wb": "FittedWB",
+          "bottom": "PencilSkirt"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_07LSZ9ASL3/default_body/rand_07LSZ9ASL3_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_07LSZ9ASL3/default_body/rand_07LSZ9ASL3_specification.json",
+              "bytes": 15031,
+              "sha256": "56a96ead64c1884123987d339577fab352dc954966d0bb612645b58150e029a5",
+              "archive_member": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 4,
+                "edges": 38,
+                "stitches": 16,
+                "curves": {
+                  "circle": 8,
+                  "line": 20,
+                  "quadratic": 10
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "01141_straight",
+            "body_measurements": {
+              "path": "v2/rand_07LSZ9ASL3/random_body/rand_07LSZ9ASL3_body_measurements.yaml",
+              "bytes": 795,
+              "sha256": "8605836b19330685f79efb8ea3842d36f2687ad38cafebceec8d18acc674428e",
+              "archive_member": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_07LSZ9ASL3/random_body/rand_07LSZ9ASL3_specification.json",
+              "bytes": 15026,
+              "sha256": "9b341d9f08c6c9d0c679d2c0cf5255ebf239d5a39a650fb78f25bc12910df676",
+              "archive_member": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 4,
+                "edges": 38,
+                "stitches": 16,
+                "curves": {
+                  "circle": 8,
+                  "line": 20,
+                  "quadratic": 10
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_07LSZ9ASL3/rand_07LSZ9ASL3_design_params.yaml",
+          "bytes": 15268,
+          "sha256": "cf233af92a3295296d53432f78024dc1e95ee463cf6035846b941cc056015502",
+          "archive_members": {
+            "default_body": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_design_params.yaml",
+            "random_body": "./rand_07LSZ9ASL3/rand_07LSZ9ASL3_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_09OHSXSIJE",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_09OHSXSIJE",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": null,
+          "wb": null,
+          "bottom": "AsymmSkirtCircle"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_09OHSXSIJE/default_body/rand_09OHSXSIJE_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_09OHSXSIJE/rand_09OHSXSIJE_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_09OHSXSIJE/default_body/rand_09OHSXSIJE_specification.json",
+              "bytes": 3477,
+              "sha256": "2b35c107b2b3c7366368e2c7d0c25df9742749ab8c48e41b7ca31dce76ff593f",
+              "archive_member": "./rand_09OHSXSIJE/rand_09OHSXSIJE_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 2,
+                "edges": 8,
+                "stitches": 2,
+                "curves": {
+                  "circle": 4,
+                  "line": 4
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          },
+          "random_body": {
+            "body": "02987_straight",
+            "body_measurements": {
+              "path": "v2/rand_09OHSXSIJE/random_body/rand_09OHSXSIJE_body_measurements.yaml",
+              "bytes": 814,
+              "sha256": "0603e77bc8897daa769a67a8b27e2cae90ee92e057b3ba84a85a62aa0d3fbb3f",
+              "archive_member": "./rand_09OHSXSIJE/rand_09OHSXSIJE_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_09OHSXSIJE/random_body/rand_09OHSXSIJE_specification.json",
+              "bytes": 3480,
+              "sha256": "aba102a7271e94fdb1cca17fc2835f0d98660594b7795dc88f4c99698f5837a4",
+              "archive_member": "./rand_09OHSXSIJE/rand_09OHSXSIJE_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 2,
+                "edges": 8,
+                "stitches": 2,
+                "curves": {
+                  "circle": 4,
+                  "line": 4
+                },
+                "stitch_extra_fields": {}
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_09OHSXSIJE/rand_09OHSXSIJE_design_params.yaml",
+          "bytes": 15219,
+          "sha256": "7f67916dceeef75e0bdd054133c97418703facce8648869d2f2fc980e624c5eb",
+          "archive_members": {
+            "default_body": "./rand_09OHSXSIJE/rand_09OHSXSIJE_design_params.yaml",
+            "random_body": "./rand_09OHSXSIJE/rand_09OHSXSIJE_design_params.yaml"
+          }
+        }
+      },
+      {
+        "id": "rand_0AAY3NQH8J",
+        "batch": "garments_5000_0",
+        "official_split": "training",
+        "official_split_path": "garments_5000_0/default_body/rand_0AAY3NQH8J",
+        "local_split": "development",
+        "material_id": "batch-0",
+        "design_tags": {
+          "upper": "FittedShirt",
+          "wb": "FittedWB",
+          "bottom": "SkirtManyPanels"
+        },
+        "variants": {
+          "default_body": {
+            "body": "mean_all",
+            "body_measurements": {
+              "path": "v2/rand_0AAY3NQH8J/default_body/rand_0AAY3NQH8J_body_measurements.yaml",
+              "bytes": 796,
+              "sha256": "5cd011d9cf90918533a6dcc12337d1ee722055b4b14de6650c9ed942791405b3",
+              "archive_member": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_0AAY3NQH8J/default_body/rand_0AAY3NQH8J_specification.json",
+              "bytes": 59798,
+              "sha256": "5a7b734b6157feb080f43219287cb49d94a036cb2b3dc21ea086a8142a1939b1",
+              "archive_member": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 27,
+                "edges": 157,
+                "stitches": 70,
+                "curves": {
+                  "circle": 31,
+                  "cubic": 8,
+                  "line": 110,
+                  "quadratic": 8
+                },
+                "stitch_extra_fields": {
+                  "\"right_wrong\"": 4
+                }
+              }
+            }
+          },
+          "random_body": {
+            "body": "00564_straight",
+            "body_measurements": {
+              "path": "v2/rand_0AAY3NQH8J/random_body/rand_0AAY3NQH8J_body_measurements.yaml",
+              "bytes": 818,
+              "sha256": "62ad9fdbeffbb748eb4b3c178d7a4eb5d29b7c8e7f5429e94605207676856b16",
+              "archive_member": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_body_measurements.yaml"
+            },
+            "specification": {
+              "path": "v2/rand_0AAY3NQH8J/random_body/rand_0AAY3NQH8J_specification.json",
+              "bytes": 59920,
+              "sha256": "2d98a26c708bf9047f39eee69a2278902e34b8e205642bf5cd00e43bf526b094",
+              "archive_member": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_specification.json",
+              "inventory": {
+                "units_in_meter": 100,
+                "curvature_coords": "relative",
+                "panels": 27,
+                "edges": 157,
+                "stitches": 70,
+                "curves": {
+                  "circle": 31,
+                  "cubic": 8,
+                  "line": 110,
+                  "quadratic": 8
+                },
+                "stitch_extra_fields": {
+                  "\"right_wrong\"": 4
+                }
+              }
+            }
+          }
+        },
+        "design_params": {
+          "path": "v2/rand_0AAY3NQH8J/rand_0AAY3NQH8J_design_params.yaml",
+          "bytes": 15203,
+          "sha256": "711c2b528f03f99230827fe885173195ae43cc530830f1f7167a2763ebebfbf4",
+          "archive_members": {
+            "default_body": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_design_params.yaml",
+            "random_body": "./rand_0AAY3NQH8J/rand_0AAY3NQH8J_design_params.yaml"
+          }
+        }
+      }
+    ]
+  }
+}

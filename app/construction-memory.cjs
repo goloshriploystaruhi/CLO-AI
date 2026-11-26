@@ -22,21 +22,28 @@ function search(value){if(!value||typeof value.query!=='string')return null;retu
 function failedSource(value){const base=source(value);return base?{...base,accessed_at:base.accessed_at||new Date().toISOString(),code:text(value.code,100),message:text(value.message,1000),next_action:text(value.next_action,500)}:null;}
 function command(value){
  if(!value||typeof value.action!=='string'||!['create_garment','develop_garment','update_garment','revise_development','create_pattern_design','revise_pattern_design','trial_garment','trial_pattern_design'].includes(value.action))return null;
+ if(value.command_omitted===true)return {action:value.action,command_omitted:true};
  try{const encoded=JSON.stringify({action:value.action,args:value.args||{}});return encoded.length<=64000?JSON.parse(encoded):{action:value.action,command_omitted:true};}catch{return null;}
 }
 function summary(value={}){
  const out={valid:value.valid===true,needs_input:!!value.needs_input,message:text(value.message,3500),fit_verified:false,clo_changed:false};
  if(typeof value.method==='string')out.method=text(value.method,150);
- if(Array.isArray(value.issues))out.issues=clone(value.issues.slice(0,12)).map(issue=>typeof issue==='string'?issue.slice(0,1000):{code:text(issue?.code,100),piece:text(issue?.piece,300),section:text(issue?.section,300),message:text(issue?.message,1000)});
+ const issues=value.issues||value.qa_report?.issues;
+ if(Array.isArray(issues))out.issues=clone(issues.slice(0,12)).map(issue=>{
+  if(typeof issue==='string')return issue.slice(0,1000);
+  const row={code:text(issue?.code,100),piece:text(issue?.piece,300),section:text(issue?.section,300),message:text(issue?.message,1000),field:text(issue?.field,200)};
+  for(const key of ['actual_mm','expected_mm','difference_mm','tolerance_mm'])if(typeof issue?.[key]==='number'&&Number.isFinite(issue[key]))row[key]=issue[key];return row;
+ });
  return out;
 }
-function trial(value){const c=command(value?.command);return c?{command:c,result:summary(value.result),checked_at:text(value.checked_at,50)}:null;}
+function trial(value){const c=command(value?.command);return c?{command:c,result:summary(value.result),checked_at:text(value.checked_at,50),...(require('./construction-checkpoints.cjs').idPattern.test(value.checkpoint)?{checkpoint:value.checkpoint}:{})}:null;}
 function clean(value={}){
  return {brief:text(value.brief,5000),follow_up:text(value.follow_up,2000),status:['researching','validated','needs_input','paused','failed'].includes(value.status)?value.status:'researching',
   sources:(value.sources||[]).slice(-16).map(source).filter(Boolean),trials:(value.trials||[]).slice(-8).map(trial).filter(Boolean),
   source_evidence:(value.source_evidence||[]).slice(-6).map(document).filter(Boolean),failed_sources:(value.failed_sources||[]).slice(-8).map(failedSource).filter(Boolean),searches:(value.searches||[]).slice(-4).map(search).filter(Boolean),
   validated_designs:(value.validated_designs||[]).slice(-8).map(trial).filter(row=>row?.result.valid),
   last_failed:value.last_failed?trial(value.last_failed):null,last_validated:value.last_validated?trial(value.last_validated):null,
+  ...(require('./construction-checkpoints.cjs').idPattern.test(value.pending_calculation)?{pending_calculation:value.pending_calculation}:{}),
   recovery_failures:(Array.isArray(value.recovery_failures)?value.recovery_failures:[]).slice(-6).filter(row=>row&&typeof row==='object').map(row=>({kind:text(row.kind,80),stage:text(row.stage,80),action:text(row.action,120),message:text(row.message,1400),field:text(row.field,200)})),
   last_reply:text(value.last_reply,5000),updated_at:text(value.updated_at,50)};
 }
@@ -49,6 +56,19 @@ class ConstructionMemory{
   if(data.version!==1||!Array.isArray(data.records))throw Error('Неизвестная версия истории исследования; исходный файл сохранён');return data;
  }
  load(){const record=this.read().records.find(row=>row.key===this.key);return record?clean(record.state):null;}
- save(state){const data=this.read(),next={key:this.key,scope:this.scope,state:clean(state)};data.records=[...data.records.filter(row=>row.key!==this.key),next].slice(-12);while(data.records.length>1&&JSON.stringify(data).length>2400000)data.records.shift();require('./atomic-json.cjs').writeJSON(this.file,data,{backup:true});return clone(next.state);}
+ checkpoints(){return new(require('./construction-checkpoints.cjs').Checkpoints)(this.file,this.key);}
+ readCheckpoint(args){try{return this.checkpoints().read(args);}catch{return {valid:false,code:'checkpoint_unavailable',message:'Контрольная точка недоступна, повреждена или относится к другому профилю. Используйте сохранившееся задание и выполните новый расчёт.',fit_verified:false,clo_changed:false};}}
+ saveCheckpoint(command,result){return this.checkpoints().save(command,result);}
+ loadPending(id){const row=this.checkpoints().load(id);return row.result?.status==='calculating'?row:null;}
+ save(state){
+  const data=this.read(),snapshot={...state},checkpoint=row=>{
+   if(!row||!command(row.command)||row.command.command_omitted)return row;
+   if(require('./construction-checkpoints.cjs').idPattern.test(row.checkpoint)){this.checkpoints().load(row.checkpoint);return row;}
+   try{return {...row,checkpoint:this.checkpoints().save({action:row.command.action,args:row.command.args||{}},row.result)};}catch(error){if(error.code==='checkpoint_capacity')return row;throw error;}
+  };
+  for(const key of ['trials','validated_designs'])snapshot[key]=(state[key]||[]).map(checkpoint);
+  for(const key of ['last_validated','last_failed'])snapshot[key]=checkpoint(state[key]);
+  const next={key:this.key,scope:this.scope,state:clean(snapshot)};data.records=[...data.records.filter(row=>row.key!==this.key),next].slice(-12);while(data.records.length>1&&JSON.stringify(data).length>2400000)data.records.shift();require('./atomic-json.cjs').writeJSON(this.file,data,{backup:true});return clone(next.state);
+ }
 }
 module.exports={ConstructionMemory,clean,source,summary,command,document,search,failedSource};

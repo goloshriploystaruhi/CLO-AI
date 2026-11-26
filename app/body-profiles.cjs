@@ -1,5 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),{randomUUID}=require('node:crypto');
-const constructionCatalog=require('../construction-catalog.json');
+const constructionCatalog=require('../engine/construction-catalog.json');
+const individual=require('../engine/engineering/individual-foundations.json');
 const helpRegistry=require('./measurement-help.js');
 const measurementFields=require('./measurement-fields.js');
 const groups={
@@ -26,6 +27,11 @@ const requirements={
 const labels={trousers:'Брюки / джинсы / шорты',tshirt:'Футболка / майка / топ',shirt:'Рубашка / блузка',jacket:'Куртка / пальто / жакет',dress:'Платье',skirt:'Юбка',jumpsuit:'Комбинезон',hoodie:'Худи / свитшот',underwear:'Нижнее бельё',headwear:'Головной убор'};
 for(const m of catalog)m.required_for=Object.entries(requirements).filter(([,ids])=>ids.includes(m.id)).map(([id])=>'planning:'+id);
 catalog=measurementFields.annotate(catalog,{basicIds:helpRegistry.basicIds,methods:constructionCatalog,planning:requirements});
+// The drafting snapshot reveals recipe fields when an active draft needs them.
+const recipeMeasurements=Object.entries(individual.measurements).map(([id,definition])=>({id,...definition,category:'Индивидуальный баланс',
+ profile_visible:false,hidden_reason:'unused_in_current_methods',applies_to:['female','male'],
+ required_for:Object.entries(individual.recipes).filter(([,recipe])=>recipe.required_measurements.includes(id)).map(([key])=>'recipe:'+key)}));
+const individualMethods=Object.entries(individual.recipes).map(([id,recipe])=>({id:'recipe:'+id,name:recipe.name}));
 const clone=x=>JSON.parse(JSON.stringify(x)),now=()=>new Date().toISOString();
 function text(v,max=300){if(typeof v!=='string'||!v.trim()||v.length>max)throw Error('Некорректный текст');return v.trim();}
 class BodyProfiles{
@@ -34,21 +40,28 @@ class BodyProfiles{
   if(this.data.schema_version!==2){const backup=file+'.pre-universal-v1.json';if(exists&&!fs.existsSync(backup))fs.copyFileSync(file,backup);for(const p of this.data.profiles){p.profile_type='person';for(const m of Object.values(p.measurements||{})){if(m.source==null){m.source='import';m.migration_source_unknown=true;}if(m.status==null)m.status='unverified';}}this.data.schema_version=2;this.data.migrated_at=now();this.save();}
  }
  save(){try{require('./atomic-json.cjs').writeJSON(this.file,this.data,{backup:true});this._committed=clone(this.data);}catch(error){this.data=clone(this._committed);throw error;}}
- definitions(){return [...catalog,...(this.data.custom||[])].map(m=>({...m,help:helpRegistry.getHelp(m)}));}
+ definitions(){return [...catalog,...recipeMeasurements,...(this.data.custom||[])].map(m=>({...m,help:helpRegistry.getHelp(m)}));}
  profile(id=this.data.active){const p=this.data.profiles.find(p=>p.id===id);if(!p)throw Error('Выберите профиль');return p;}
- snapshot(){return clone({profiles:this.data.profiles,active:this.data.active,catalog:this.definitions(),methods:[...Object.values(constructionCatalog).filter(m=>m.id!=='wide_trousers_experimental_v1').map(m=>({id:'garment:'+m.id,name:m.name+' — экспериментальная конструкция'})),{id:'garment:wide_trousers_experimental_v1',name:'Широкие брюки — экспериментальный комплект'},{id:'experimental:quarter_trouser',name:'Экспериментальная четвертная панель брюк'},...Object.entries(labels).map(([id,name])=>({id:'planning:'+id,name:name+' · предварительный список'}))]});}
+ snapshot(){return clone({profiles:this.data.profiles,active:this.data.active,catalog:this.definitions(),methods:[...Object.values(constructionCatalog).filter(m=>m.id!=='wide_trousers_experimental_v1').map(m=>({id:'garment:'+m.id,name:m.name+' — экспериментальная конструкция'})),...individualMethods,{id:'garment:wide_trousers_experimental_v1',name:'Широкие брюки — экспериментальный комплект'},{id:'experimental:quarter_trouser',name:'Экспериментальная четвертная панель брюк'},...Object.entries(labels).map(([id,name])=>({id:'planning:'+id,name:name+' · предварительный список'}))]});}
  create({name='Новый профиль',description='',units='cm',metadata={}}){require('./profile-context.cjs').validate(metadata);if(!['mm','cm','in'].includes(units))throw Error('Выберите миллиметры, сантиметры или дюймы');const p={id:randomUUID(),profile_type:'person',name:text(name),description:String(description).slice(0,2000),units,metadata:clone(metadata),measurements:{},history:[],created_at:now(),updated_at:now()};this.data.profiles.push(p);this.data.active=p.id;this.save();return clone(p);}
  update({id,measurement,value,unit,source='manual',status='unverified',note=''}){
  const p=this.profile(id),defs=this.definitions(),def=defs.find(m=>m.id===measurement);if(!def)throw Error('Неизвестная мерка');
  if(!['manual','import','calculated','estimated'].includes(source)||!['unverified','verified','disputed'].includes(status))throw Error('Некорректный источник или статус');
  let canonical=null;
- if(value!==null){if(typeof value!=='number'||!Number.isFinite(value))throw Error('Введите число, например 96,5');const factor=def.unit==='mm'?{mm:1,cm:10,in:25.4}[unit]:unit===def.unit?1:undefined;if(!factor)throw Error('Единицы не подходят к этой мерке. Проверьте выбор рядом с полем');canonical=value*factor;if(!Number.isFinite(canonical)||canonical<0||(canonical===0&&!['age','shoulder_slope'].includes(def.id)))throw Error('Мерка должна быть больше нуля. Если она неизвестна, оставьте поле пустым');}
+ if(value!==null){if(typeof value!=='number'||!Number.isFinite(value))throw Error('Введите число, например 96,5');const factor=def.unit==='mm'?{mm:1,cm:10,in:25.4}[unit]:unit===def.unit?1:undefined;if(!factor)throw Error('Единицы не подходят к этой мерке. Проверьте выбор рядом с полем');canonical=value*factor;if(!Number.isFinite(canonical)||canonical<0||(canonical===0&&def.id!=='age'&&def.unit!=='deg'))throw Error('Мерка должна быть больше нуля. Если она неизвестна, оставьте поле пустым');}
  const before=clone(p.measurements[measurement]||null),next={value:canonical,unit:def.unit,source,status,updated_at:now(),note:String(note).slice(0,1000)};p.measurements[measurement]=next;
  for(const m of defs)if(p.measurements[m.id])p.measurements[m.id].warnings=helpRegistry.warnings(m,p.measurements[m.id].value,p.measurements).map(s=>defs.reduce((r,d)=>r.replaceAll('«'+d.id+'»','«'+d.name+'»'),s));
  p.history.push({measurement,before,after:clone(next),at:now()});p.updated_at=now();this.save();return clone(next);
  }
  _required(method){if(method.startsWith('garment:')&&constructionCatalog[method.slice(8)]){const m=constructionCatalog[method.slice(8)];return {method,construction_supported:true,note:'Экспериментальный вариант: '+(m.variant||m.name)+'. Посадка и производство не проверены.',required:m.required_measurements,recommended:m.recommended_measurements||['height'],garment_parameters_separate:true};}if(method==='garment:wide_trousers_experimental_v1')return {method,construction_supported:true,note:'Экспериментальный комплект; дополнительно нужны параметры изделия. Посадка не проверена.',required:['garment_waist_girth','hips','waist_hip_length','seated_depth','waist_knee'],recommended:['height','outseam','inseam','thigh'],garment_parameters_separate:true};if(method==='experimental:quarter_trouser')return {method,construction_supported:true,note:'Экспериментальная четвертная панель; посадка не проверена. Требуются отдельные параметры изделия.',required:['waist','hips','waist_hip_length','seated_depth','waist_knee'],recommended:['height'],garment_parameters_separate:true};if(!method.startsWith('planning:')||!requirements[method.slice(9)])throw Error('Выберите известный список требований');return {method,construction_supported:false,note:'Предварительный список, не методика построения. Полнота мерок не означает готовность конструкции.',required:requirements[method.slice(9)],recommended:['height'],garment_parameters_separate:true};}
  required(method,id=this.data.active){
+ const key=method.startsWith('recipe:')?method.slice(7):'';
+ if(Object.hasOwn(individual.recipes,key)){
+  const recipe=individual.recipes[key];
+  return {method,construction_supported:true,required:[...recipe.required_measurements],recommended:[],
+   measurement_instructions:Object.fromEntries(recipe.required_measurements.map(id=>[id,individual.measurements[id].instruction])),
+   note:'Индивидуальная геометрия требует измеренных дуг и ориентиров. Посадка проверяется на образце.',garment_parameters_separate:true};
+ }
  const result=this._required(method);
  // Only broad planning checklists are adapted. A registered constructor keeps
  // its exact anatomical requirements, including a sex-specific construction.
@@ -56,7 +69,8 @@ class BodyProfiles{
  const sex=this.data.profiles.find(p=>p.id===id)?.metadata?.sex,defs=this.definitions();
  return {...result,required:result.required.filter(key=>measurementFields.applies(defs.find(d=>d.id===key)||{},sex))};
  }
- validate({id,method}){const p=this.profile(id),r=this.required(method,p.id);return {...r,missing:r.required.filter(k=>p.measurements[k]?.value==null),unverified:r.required.filter(k=>p.measurements[k]?.value!=null&&p.measurements[k].status!=='verified'),filled:r.required.filter(k=>p.measurements[k]?.value!=null)};}
+ validate({id,method}){const p=this.profile(id),r=this.required(method,p.id);return {...r,missing:r.required.filter(k=>p.measurements[k]?.value==null),unverified:r.required.filter(k=>p.measurements[k]?.value!=null&&p.measurements[k].status!=='verified'),filled:r.required.filter(k=>p.measurements[k]?.value!=null),
+  ...(r.measurement_instructions?{inferred:r.required.filter(k=>p.measurements[k]?.value!=null&&['estimated','calculated'].includes(p.measurements[k].source))}:{})};}
  tool(action,args={}){
  if(action==='add_profile_note'){const p=this.profile(args.id),note=text(args.text,5000);p.notes=p.notes||[];p.notes.push({text:note,at:now(),status:'needs_clarification'});p.updated_at=now();this.save();return clone(p);}
  if(action==='update_profile_metadata'){const p=this.profile(args.id);require('./profile-context.cjs').validate(args.metadata);const allowed=['sex','size_grid','posture','asymmetry','fit_preference','abdomen_shape','buttocks_shape'],updates={};for(const key of Object.keys(args.metadata||{})){if(!allowed.includes(key))throw Error('Неизвестное свойство');updates[key]=String(args.metadata[key]).slice(0,1000);}p.metadata={...p.metadata,...updates};p.updated_at=now();this.save();return clone(p);}

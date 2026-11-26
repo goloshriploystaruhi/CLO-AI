@@ -6,3 +6,4 @@
 # Original licensed reference bytes are covered by source hash manifests.
 third_party/pattern-making/** -text
 third_party/tailor-dressmaker/** -text
+tests/fixtures/garmentcode/** -text

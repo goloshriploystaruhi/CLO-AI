@@ -1,0 +1,59 @@
+{
+  "set_in_sleeve_v1": {
+    "name": "Одношовный втачной рукав без посадки оката",
+    "slots": ["sleeve"],
+    "parameters_mm": {"length_mm": [180, 850], "biceps_width_mm": [180, 620], "cuff_width_mm": [100, 550]},
+    "hosts": {
+      "front": {"slot": "sleeve", "seam": "cap_front", "length_mm": [115, 370], "template_endpoints": ["underarm", "apex"]},
+      "back": {"slot": "sleeve", "seam": "cap_back", "length_mm": [115, 370], "template_endpoints": ["apex", "underarm"]}
+    }
+  },
+  "collar_stand_v1": {
+    "name": "Прямая складная стойка открытой горловины",
+    "slots": ["collar"],
+    "parameters_mm": {"height_mm": [15, 60]},
+    "hosts": {
+      "left_front": {"slot": "collar", "seam": "base_left_front", "length_mm": [45, 250], "template_endpoints": ["center_front", "shoulder"]},
+      "left_back": {"slot": "collar", "seam": "base_left_back", "length_mm": [40, 220], "template_endpoints": ["shoulder", "center_back"]},
+      "right_back": {"slot": "collar", "seam": "base_right_back", "length_mm": [40, 220], "template_endpoints": ["center_back", "shoulder"]},
+      "right_front": {"slot": "collar", "seam": "base_right_front", "length_mm": [45, 250], "template_endpoints": ["shoulder", "center_front"]}
+    }
+  },
+  "hood_two_panel_v1": {
+    "name": "Двухдетальный симметричный капюшон",
+    "slots": ["left", "right"],
+    "parameters_mm": {"height_mm": [230, 450], "depth_mm": [185, 420]},
+    "hosts": {
+      "left_front": {"slot": "left", "seam": "base_front", "length_mm": [60, 170], "template_endpoints": ["center_front", "shoulder"]},
+      "left_back": {"slot": "left", "seam": "base_back", "length_mm": [45, 150], "template_endpoints": ["shoulder", "center_back"]},
+      "right_front": {"slot": "right", "seam": "base_front", "length_mm": [60, 170], "template_endpoints": ["center_front", "shoulder"]},
+      "right_back": {"slot": "right", "seam": "base_back", "length_mm": [45, 150], "template_endpoints": ["shoulder", "center_back"]}
+    }
+  },
+  "patch_pocket_v1": {
+    "name": "Прямоугольный накладной карман по линии притачивания",
+    "slots": ["pocket"],
+    "parameters_mm": {},
+    "hosts": {"placement": {"slot": "pocket", "internal": "attachment", "width_mm": [60, 260], "height_mm": [55, 300]}}
+  },
+  "waistband_v1": {
+    "name": "Прямой складной пояс",
+    "slots": ["band"],
+    "parameters_mm": {"height_mm": [18, 70]},
+    "hosts": {
+      "left_front": {"slot": "band", "seam": "base_left_front", "length_mm": [80, 450], "template_endpoints": ["center_front", "side"]},
+      "left_back": {"slot": "band", "seam": "base_left_back", "length_mm": [80, 450], "template_endpoints": ["side", "center_back"]},
+      "right_back": {"slot": "band", "seam": "base_right_back", "length_mm": [80, 450], "template_endpoints": ["center_back", "side"]},
+      "right_front": {"slot": "band", "seam": "base_right_front", "length_mm": [80, 450], "template_endpoints": ["side", "center_front"]}
+    }
+  },
+  "zipper_facing_v1": {
+    "name": "Парные обтачки прямой молнии",
+    "slots": ["left", "right"],
+    "parameters_mm": {"width_mm": [22, 90]},
+    "hosts": {
+      "left": {"slot": "left", "seam": "zip_edge", "straight": true, "length_mm": [100, 1100], "template_endpoints": ["hem", "neck"]},
+      "right": {"slot": "right", "seam": "zip_edge", "straight": true, "length_mm": [100, 1100], "template_endpoints": ["hem", "neck"]}
+    }
+  }
+}
